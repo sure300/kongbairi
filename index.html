@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="空白日">
+<title>空白日</title><link rel="apple-touch-icon" href="p1.jpg">
+<style>html,body{margin:0;height:100%;background:#efe9ec;overflow:hidden}
+#s{display:flex;height:100vh;height:100dvh;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#s::-webkit-scrollbar{display:none}
+.p{flex:0 0 100vw;height:100%;scroll-snap-align:start;background-size:cover;background-position:center bottom}
+#d{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 6px);transform:translateX(-50%);display:flex;gap:7px}
+#d i{width:6px;height:6px;border-radius:50%;background:#0003}#d i.on{background:#0008}</style></head><body>
+<div id="s"><div class="p" style="background-image:url(p1.jpg)"></div><div class="p" style="background-image:url(p2.jpg)"></div></div>
+<div id="d"><i class="on"></i><i></i></div>
+<script>const s=document.getElementById('s'),d=[...document.querySelectorAll('#d i')];
+s.addEventListener('scroll',()=>{const k=Math.round(s.scrollLeft/innerWidth);d.forEach((e,i)=>e.classList.toggle('on',i==k))});</script>
+</body></html>
