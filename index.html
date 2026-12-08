@@ -2,29 +2,30 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="空白日">
-<title>空白日</title><link rel="apple-touch-icon" href="melody.png">
+<meta http-equiv="Cache-Control" content="no-cache"><title>空白日</title><link rel="apple-touch-icon" href="melody.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--u:calc(100vw/945)}
-html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"PingFang SC",sans-serif;color:#2b2b2b;
+html{background:#ece6ea;height:100%}
+body{position:fixed;inset:0;margin:0;overflow:hidden;font-family:-apple-system,"PingFang SC",sans-serif;color:#2b2b2b;
 background:radial-gradient(120% 70% at 50% 35%,#f4f0f2 0%,#ece6ea 60%,#e7e0e5 100%)}
-#s{display:flex;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#s{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
 #s::-webkit-scrollbar{display:none}
 .p{position:relative;flex:0 0 100vw;height:100%;scroll-snap-align:start}
-.a{position:absolute;width:calc(var(--u)*150);text-align:center;text-decoration:none;color:#222}
+.a{position:absolute;cursor:pointer;width:calc(var(--u)*150);text-align:center;text-decoration:none;color:#222}
 .a img{width:calc(var(--u)*150);height:calc(var(--u)*150);border-radius:calc(var(--u)*34);display:block;box-shadow:0 calc(var(--u)*4) calc(var(--u)*14) #0000001a}
 .a span{display:block;white-space:nowrap;margin:calc(var(--u)*14) calc(var(--u)*-40) 0;font-size:calc(var(--u)*29);font-weight:500;letter-spacing:.3px}
 .wl{position:absolute;text-align:center;font-size:calc(var(--u)*29);font-weight:500}
 .w{position:absolute;border-radius:calc(var(--u)*60);overflow:hidden}
 .pill{border-radius:999px;display:flex;align-items:center}
 .pk{color:#f0a9b8}
-#dock{position:absolute;left:calc(var(--u)*32);right:calc(var(--u)*32);bottom:calc(var(--u)*33);height:calc(var(--u)*255);border-radius:calc(var(--u)*90);
+#dock{position:absolute;left:calc(var(--u)*32);right:calc(var(--u)*32);bottom:calc(var(--u)*33 + env(safe-area-inset-bottom)*.3);height:calc(var(--u)*255);border-radius:calc(var(--u)*90);
 background:#ffffff55;-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-filter:blur(30px) saturate(1.5);border:1px solid #ffffff99;box-shadow:inset 0 1px 0 #fff8}
 #dock .a{top:calc(var(--u)*52)}
 .cal{width:calc(var(--u)*150);height:calc(var(--u)*150);border-radius:calc(var(--u)*34);background:#fff;text-align:center;box-shadow:0 calc(var(--u)*4) calc(var(--u)*14) #0000001a}
 .cal b{display:block;color:#f2453d;font-size:calc(var(--u)*30);font-weight:600;padding-top:calc(var(--u)*16)}
 .cal i{display:block;font-style:normal;font-size:calc(var(--u)*82);font-weight:300;line-height:1}
-#dots{position:fixed;left:50%;top:calc(var(--u)*1645);transform:translateX(-50%);height:calc(var(--u)*66);padding:0 calc(var(--u)*30);border-radius:999px;background:#0000000f;display:flex;align-items:center;gap:calc(var(--u)*16);font-size:calc(var(--u)*30);color:#555}
+#dots{position:fixed;left:50%;bottom:calc(var(--u)*318 + env(safe-area-inset-bottom)*.3);transform:translateX(-50%);height:calc(var(--u)*66);padding:0 calc(var(--u)*30);border-radius:999px;background:#0000000f;display:flex;align-items:center;gap:calc(var(--u)*16);font-size:calc(var(--u)*30);color:#555}
 #dots i{width:calc(var(--u)*16);height:calc(var(--u)*16);border-radius:50%;background:#0003}#dots i.on{background:#000a}
 </style></head><body>
 <div id="s">
@@ -56,21 +57,21 @@ background:#ffffff55;-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-f
    <div><svg style="width:calc(var(--u)*58);height:calc(var(--u)*58)" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.6"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><circle cx="8" cy="12" r=".9" fill="#333"/><circle cx="12" cy="12" r=".9" fill="#333"/><circle cx="16" cy="12" r=".9" fill="#333"/></svg><div>消息</div></div>
   </div></div>
  <div class="wl" style="left:0;right:0;top:calc(var(--u)*1067)">小红书</div>
- <a class="a" style="left:calc(var(--u)*70);top:calc(var(--u)*1142)" href="shareddocuments://"><img src="files.png"><span>文件</span></a>
- <a class="a" style="left:calc(var(--u)*288);top:calc(var(--u)*1142)" href="alipay://"><img src="alipay.png"><span>支付宝</span></a>
- <a class="a" style="left:calc(var(--u)*507);top:calc(var(--u)*1142)" href="sinaweibo://"><img src="weibo.png"><span>微博</span></a>
+ <a class="a" style="left:calc(var(--u)*70);top:calc(var(--u)*1142)"><img src="files.png"><span>文件</span></a>
+ <a class="a" style="left:calc(var(--u)*288);top:calc(var(--u)*1142)"><img src="alipay.png"><span>支付宝</span></a>
+ <a class="a" style="left:calc(var(--u)*507);top:calc(var(--u)*1142)"><img src="weibo.png"><span>微博</span></a>
  <a class="a" style="left:calc(var(--u)*725);top:calc(var(--u)*1142)"><img src="days.png"><span>Days Matter</span></a>
- <a class="a" style="left:calc(var(--u)*70);top:calc(var(--u)*1380)" href="snssdk1128://"><img src="douyin.png"><span>抖音</span></a>
- <a class="a" style="left:calc(var(--u)*288);top:calc(var(--u)*1380)" href="weixin://"><img src="wechat.png"><span>微信</span></a>
- <a class="a" style="left:calc(var(--u)*507);top:calc(var(--u)*1380)" href="xhsdiscover://"><img src="xhs.png"><span>小红书</span></a>
+ <a class="a" style="left:calc(var(--u)*70);top:calc(var(--u)*1380)"><img src="douyin.png"><span>抖音</span></a>
+ <a class="a" style="left:calc(var(--u)*288);top:calc(var(--u)*1380)"><img src="wechat.png"><span>微信</span></a>
+ <a class="a" style="left:calc(var(--u)*507);top:calc(var(--u)*1380)"><img src="xhs.png"><span>小红书</span></a>
  <a class="a" style="left:calc(var(--u)*725);top:calc(var(--u)*1380)"><img src="chatbox.png"><span>Chatbox</span></a>
 </div>
 <!-- 第2页 -->
 <div class="p">
- <a class="a" style="left:calc(var(--u)*70);top:calc(var(--u)*195)" href="googlegmail://"><img src="gmail.png"><span>Gmail</span></a>
- <a class="a" style="left:calc(var(--u)*288);top:calc(var(--u)*195)" href="mqq://"><img src="qq.png"><span>QQ</span></a>
- <a class="a" style="left:calc(var(--u)*70);top:calc(var(--u)*432)" href="qqmail://"><img src="qqmail.png"><span>QQ 邮箱</span></a>
- <a class="a" style="left:calc(var(--u)*288);top:calc(var(--u)*432)" href="photos-redirect://"><img src="photos.png"><span>照片</span></a>
+ <a class="a" style="left:calc(var(--u)*70);top:calc(var(--u)*195)"><img src="gmail.png"><span>Gmail</span></a>
+ <a class="a" style="left:calc(var(--u)*288);top:calc(var(--u)*195)"><img src="qq.png"><span>QQ</span></a>
+ <a class="a" style="left:calc(var(--u)*70);top:calc(var(--u)*432)"><img src="qqmail.png"><span>QQ 邮箱</span></a>
+ <a class="a" style="left:calc(var(--u)*288);top:calc(var(--u)*432)"><img src="photos.png"><span>照片</span></a>
  <div class="w" style="left:calc(var(--u)*497);top:calc(var(--u)*193);width:calc(var(--u)*388);height:calc(var(--u)*389);background:#fff">
   <img src="melody.png" style="width:100%;display:block">
   <div class="ck" style="position:absolute;left:0;right:0;bottom:calc(var(--u)*28);text-align:center;font-size:calc(var(--u)*68);font-weight:300;color:#c9c9cc;letter-spacing:1px"></div></div>
@@ -84,20 +85,24 @@ background:#ffffff55;-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-f
   <div style="position:absolute;left:calc(var(--u)*16);right:calc(var(--u)*16);top:calc(var(--u)*250);height:calc(var(--u)*110);border:2px solid #fbe3e9;border-radius:calc(var(--u)*22);padding:calc(var(--u)*16) calc(var(--u)*20);font-size:calc(var(--u)*22);color:#f2b3c1">
    <div>&gt;&gt;&gt; 收到一条新の通知</div><div style="text-align:center;margin-top:calc(var(--u)*10);color:#c9bfc3">.⋆⑅♪🖇️🤍 𝓛𝓸♡𝓮⋆.</div></div></div>
  <div class="wl" style="left:calc(var(--u)*62);width:calc(var(--u)*386);top:calc(var(--u)*1067)">Top Widgets⁺</div>
- <a class="a" style="left:calc(var(--u)*507);top:calc(var(--u)*668)" href="App-prefs:"><img src="settings.png"><span>设置</span></a>
+ <a class="a" style="left:calc(var(--u)*507);top:calc(var(--u)*668)"><img src="settings.png"><span>设置</span></a>
  <a class="a" style="left:calc(var(--u)*725);top:calc(var(--u)*668)"><img src="hongguo.png"><span>红果短剧</span></a>
- <a class="a" style="left:calc(var(--u)*507);top:calc(var(--u)*905)" href="taobao://"><img src="taobao.png"><span>淘宝</span></a>
+ <a class="a" style="left:calc(var(--u)*507);top:calc(var(--u)*905)"><img src="taobao.png"><span>淘宝</span></a>
  <a class="a" style="left:calc(var(--u)*725);top:calc(var(--u)*905)"><img src="qishui.png"><span>汽水音乐</span></a>
 </div>
 </div>
 <div id="dots"><i class="on"></i><i></i></div>
 <div id="dock">
- <a class="a" style="left:calc(var(--u)*53)" href="tel:"><img src="phone.png"></a>
- <a class="a" style="left:calc(var(--u)*260)" href="x-web-search://"><img src="safari.png"></a>
- <a class="a" style="left:calc(var(--u)*469)" href="sms:"><img src="messages.png"></a>
- <a class="a" style="left:calc(var(--u)*677)" href="calshow://"><div class="cal"><b id="wk"></b><i id="dn"></i></div></a>
+ <a class="a" style="left:calc(var(--u)*53)"><img src="phone.png"></a>
+ <a class="a" style="left:calc(var(--u)*260)"><img src="safari.png"></a>
+ <a class="a" style="left:calc(var(--u)*469)"><img src="messages.png"></a>
+ <a class="a" style="left:calc(var(--u)*677)"><div class="cal"><b id="wk"></b><i id="dn"></i></div></a>
 </div>
 <script>
+const VER='2';
+async function chk(){try{const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});const x=await r.text();const m=x.match(/const VER='(\d+)'/);if(m&&m[1]!==VER)location.replace(location.pathname+'?v='+m[1]);}catch(e){}}
+chk();setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
+
 const s=document.getElementById('s'),d=[...document.querySelectorAll('#dots i')];
 s.addEventListener('scroll',()=>{const k=Math.round(s.scrollLeft/innerWidth);d.forEach((e,i)=>e.classList.toggle('on',i==k))});
 const p=n=>String(n).padStart(2,'0');
