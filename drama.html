@@ -30,6 +30,14 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .po b{display:block;font-size:14px;font-weight:500;margin-top:8px;letter-spacing:1px}
 .po small{display:block;font-size:10px;color:#b9a3a6;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .po .bar{height:3px;border-radius:3px;background:#f6e3e6;margin-top:6px;overflow:hidden}.po .bar u{display:block;height:100%;background:#f3a3b2}
+#ptr{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 8px);text-align:center;font-size:11px;letter-spacing:2px;color:#d39aa5;opacity:0;transition:opacity .2s;z-index:0}
+.inapp #ptr{top:20px}
+#home{transition:transform .25s;z-index:1}
+#rf{font-size:11px}
+#grid2 .po{animation:pop .45s cubic-bezier(.3,1.4,.5,1) both}
+#grid2 .po:nth-child(2){animation-delay:.06s}#grid2 .po:nth-child(3){animation-delay:.12s}#grid2 .po:nth-child(4){animation-delay:.18s}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.94)}}
+.spin{display:inline-block;animation:sp .6s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 /* player */
 #pl{position:absolute;inset:0;background:#000;display:none;z-index:5}
 #pl.on{display:block}
@@ -76,12 +84,15 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .eps button.cur{background:#f3a3b2;color:#fff}
 #mask{position:absolute;inset:0;z-index:5;background:#0005;display:none}#mask.on{display:block}
 </style></head><body>
+<div id="ptr">↓ 下拉刷新短剧</div>
 <div id="home">
   <div class="hd"><button class="pill" id="deskBtn" style="visibility:hidden">‹ 桌面</button><span class="pill serif">♡ BLANK DAY DRAMA</span></div>
   <h1 class="ttl song">空白日短剧</h1>
   <div class="sub serif">a little drama for your blank day</div>
   <div class="hero" id="hero"></div>
-  <div class="sec"><b style="font-weight:500">全部短剧</b><span class="serif">all series</span></div>
+  <div class="sec"><b style="font-weight:500">为你推荐</b><button class="pill" id="rf">换一批 ↻</button></div>
+  <div class="grid" id="grid2"></div>
+  <div class="sec" style="margin-top:26px"><b style="font-weight:500">空白日精选</b><span class="serif">featured</span></div>
   <div class="grid" id="grid"></div>
 </div>
 <div id="pl"><div class="top"><button id="back">‹</button><span id="ptl"></span></div><div id="feed"></div><div class="hint">上滑看下一集</div></div>
@@ -118,24 +129,100 @@ var D=[
  [['','次年春，北境大捷。'],['','白衣将军，策马入城。'],['萧珩','殿下，簪子，臣带回来了。'],['萧珩','这一次，想亲手为您戴上。'],['长宁','……那就，戴一辈子。'],['','桃花落满长街。这一年，长宁公主出嫁了。']]
 ]}
 ];
+var G={
+'甜宠':{img:['drama1.jpg','drama5.jpg'],F:['林栀','苏念','温柠','许知意','夏桃','白梨'],M:['温予','江屿','陆知行','沈砚','周叙','程野'],P:['图书馆','花店','琴房','猫咖','天台','书店'],X:['耳机','伞','便利贴','草莓牛奶','围巾','明信片'],
+ T:['{P}的{X}','偷偷喜欢{M}','{X}里的秘密','今天也想见你','温柔的{M}先生','和你的第100天'],
+ Dd:['{F}在{P}捡到一个{X}，失主竟是那个总冷着脸的{M}。','每天同一时间，{M}都会出现在{P}。{F}终于忍不住问：你在等谁？'],
+ A:[
+  [[['','{F}第一次走进那家{P}，是为了躲雨。'],['','角落里坐着一个人，安静得像一幅画。'],['M','……你的{X}，掉了。'],['F','谢、谢谢！'],['','她没注意到，他耳尖红了一下。']],
+   [['','{P}的门铃响了，{F}抬头。'],['M','你好，我找一个人。'],['F','找谁？'],['M','找……每天在这里画画的人。'],['','{F}低头看了看自己的画本。']]],
+  [[['M','明天，你还会来{P}吗？'],['F','你怎么知道我每天都来？'],['M','……猜的。'],['','后来她才知道，他整整等了一个月。']],
+   [['','{F}发现，每次自己来{P}，{M}都在。'],['F','你是不是在跟踪我？'],['M','这里本来就是我常来的地方。'],['M','是你先闯进我的世界的。']]],
+  [[['','那天，{F}看见{M}和别的女生走在一起。'],['F','（原来他有喜欢的人了啊……）'],['','她把准备好的{X}，悄悄藏回了口袋。'],['M','{F}？你怎么躲着我？']],
+   [['','{F}生病了，没去{P}。'],['','傍晚，门口多了一个人和一袋药。'],['M','一天没看到你，不习惯。'],['F','……你怎么知道我家？'],['M','问了很多人。']]],
+  [[['M','那个女生是我表妹。'],['F','我、我又没问！'],['M','嗯，可我想解释给你听。'],['M','因为只想让你误会这一次。']],
+   [['','{M}把一个盒子放在她面前。'],['','里面是一整盒她随口提过的{X}。'],['F','你都记得？'],['M','你说过的每一句，我都记得。']]],
+  [[['','{P}的灯亮着，像第一天那样。'],['M','{F}，我喜欢你。'],['M','从你闯进来躲雨那天开始。'],['F','……那你为什么不早说？'],['M','因为想等你，也喜欢我。'],['','窗外的风很温柔。这一次，她点了点头。']],
+   [['M','{F}，要不要和我，一起去很多很多地方？'],['F','比如？'],['M','比如，以后的每一天。'],['','她笑着把{X}塞进他手里。'],['F','那你可不许迟到。']]]
+ ]},
+'霸总':{img:['drama2.jpg','drama6.jpg'],F:['沈棠','乔安','林晚','宋小鹿','温酒','许诺'],M:['顾言深','傅司寒','陆景琛','霍北城','厉沉','秦墨'],P:['咖啡店','公司楼下','甜品店','酒会','电梯','花园'],X:['草莓蛋糕','合同','戒指','领带','咖啡','名片'],
+ T:['总裁的{X}','{M}的契约甜妻','冷面总裁宠上天','{M}，请你别靠近','一纸{X}','豪门千金不好惹'],
+ Dd:['{F}在{P}撞翻了一个男人的咖啡，第二天，他成了她的新老板。','一纸{X}，{F}被迫成了{M}的“假女友”。可他好像，越演越真了。'],
+ A:[
+  [[['','{F}端着咖啡，在{P}撞上了一个人。'],['','对方的西装，瞬间湿了一片。'],['F','对不起对不起！我赔您！'],['M','你赔得起？'],['','他冷冷看了她一眼，转身离开。']],
+   [['','{F}面试的那天，{P}里只有一个人。'],['M','你就是{F}？'],['F','是……您是？'],['M','你未来的上司。'],['M','也是昨天被你骂“神经病”的那个人。']]],
+  [[['','第二天，{F}在会议室见到了他。'],['M','新来的助理？'],['M','以后我的{X}，你负责。'],['F','（完了完了完了……）']],
+   [['M','签了这份{X}，你家的债，我来还。'],['F','条件是什么？'],['M','做我三个月的女朋友。'],['F','……为什么是我？'],['M','因为你最不怕我。']]],
+  [[['','全公司都在传，{M}对新助理特别凶。'],['','只有{F}知道，她加班的每个晚上，桌上都会多一份热饭。'],['F','顾总，这是你点的？'],['M','……点多了。']],
+   [['','{P}，他当众牵起她的手。'],['M','介绍一下，我女朋友。'],['','{F}小声说：演得有点过了吧？'],['M','是吗？我觉得刚好。']]],
+  [[['','{M}的前未婚妻回来了。'],['','“{F}，你不过是他找来的替身。”'],['','{F}默默收拾好了东西。'],['M','谁准你走的？']],
+   [['','合约到期那天，{F}把{X}放回了他桌上。'],['F','三个月到了，谢谢你。'],['M','合约到了，可我没说结束。'],['M','{F}，这次换我求你，留下来。']]],
+  [[['M','我从来没有把你当成谁的替身。'],['M','从{P}那天起，我眼里就只有你。'],['','他单膝跪下，打开了一个小盒子。'],['M','这次，签一辈子的合同，好不好？'],['F','……好。']],
+   [['','{P}，灯光亮起。'],['M','所有人听好了。'],['M','{F}，是我{M}唯一要娶的人。'],['','她红了眼眶，扑进了他怀里。']]]
+ ]},
+'青春':{img:['drama3.jpg','drama7.jpg'],F:['许眠','林夏','周小满','唐柚','陈一一','苏晴'],M:['陆遥','江川','顾北','程风','林木','宋屿'],P:['河边','篮球场','教室最后一排','天台','车站','操场'],X:['汽水','围巾','单车','校服外套','纸飞机','笔记本'],
+ T:['十七岁的{X}','{P}的约定','那年夏天的{M}','和你同桌的日子','{X}与晚风','再见，少年'],
+ Dd:['十七岁，{P}，一个{X}。那年没说出口的话，后来怎样了？','{F}的同桌是全校最难搞的{M}。可他好像，只对她一个人温柔。'],
+ A:[
+  [[['','十七岁的那年，{P}的风特别好闻。'],['M','{F}！等我一下！'],['F','你又迟到了。'],['M','因为在等你啊。'],['','她装作没听见，嘴角却翘了起来。']],
+   [['','新学期，{F}的同桌换成了{M}。'],['M','喂，借我抄一下作业。'],['F','不借。'],['M','那……借我看看你。'],['F','你有病吧！']]],
+  [[['','{M}把自己的{X}递给她。'],['M','你冷吧，穿上。'],['F','你呢？'],['M','我火气大。'],['','那件{X}，后来她一直没有还。']],
+   [['','考试前一晚，{M}在{P}等了她三个小时。'],['M','这是我整理的笔记。'],['F','你不是从来不学习吗？'],['M','……为你学的。']]],
+  [[['','毕业的消息来得很快。'],['M','我要去很远的城市了。'],['F','……嗯，挺好的。'],['','那天的{X}，没有以前那么甜了。']],
+   [['','{F}听说，{M}要转学了。'],['','她在{P}找了他一下午。'],['F','你为什么不告诉我？'],['M','怕你哭。'],['F','……我才不会哭。']]],
+  [[['','后来的几年，他们只在节日发一句“好久不见”。'],['','谁都没有提，{P}那天想说的话。'],['F','（他现在，过得好吗？）']],
+   [['','{F}收到一个包裹，没有署名。'],['','里面是一只旧旧的{X}。'],['','和一张纸条：等我回来。']]],
+  [[['','很多年后的夏天，{P}。'],['M','{F}，好久不见。'],['F','……你怎么回来了？'],['M','那年欠你一句话。'],['M','我喜欢你，从十七岁开始。'],['','晚风吹过，她终于哭着笑了。']],
+   [['','同学会上，{M}走到她面前。'],['M','我的同桌，还空着吗？'],['F','早就有人了。'],['M','谁？'],['F','……一直都是你。']]]
+ ]},
+'古言':{img:['drama4.jpg','drama8.jpg'],F:['长宁','云裳','沈清欢','苏璃','阿瑶','白芷'],M:['萧珩','谢临渊','顾长卿','楚离','慕容寒','裴寂'],P:['桃花林','御花园','月下莲湖','长街','城楼','竹林'],X:['发簪','玉佩','花灯','剑穗','手帕','桃花酒'],
+ T:['{X}误','{M}，许我一世','{P}见君','公主与将军','三生{X}','长相思'],
+ Dd:['{P}，{F}的{X}落了。接住它的人，是三年前她亲手救下的少年。','一枚{X}，一段前尘。{F}不知道，那个冷面的{M}，已经找了她三生三世。'],
+ A:[
+  [[['','{P}，月色正好。'],['','{F}的{X}，被风吹落了。'],['M','姑娘，你的{X}。'],['F','你是……？'],['M','在下{M}。你不记得我了？']],
+   [['','那年大雪，{F}在路边救下一个重伤的少年。'],['M','你为何救我？'],['F','因为你看起来，很疼。'],['','少年没有说话，只把这个名字记了一辈子。']]],
+  [[['','{F}想起来了。三年前的雪夜，那个不肯说名字的少年。'],['M','那时我一无所有，不敢说。'],['M','如今，我回来了。'],['F','回来做什么？'],['M','回来娶你。']],
+   [['M','这枚{X}，你还留着。'],['F','……随手放的。'],['M','放了三年？'],['','{F}的脸，比{P}的花还红。']]],
+  [[['','宫里传来旨意：{F}将远嫁和亲。'],['','{M}在殿前，跪了一整夜。'],['M','臣愿领兵出征，只求留她在京城。']],
+   [['','原来，{M}是敌国的皇子。'],['F','你接近我，都是假的？'],['M','别的都可以是假的。'],['M','喜欢你，是真的。']]],
+  [[['','出征前夜，{P}。'],['F','{M}，你要活着回来。'],['M','你这是在担心我？'],['F','……我只是，还有一样东西没给你。'],['','她把{X}，轻轻放进他的掌心。']],
+   [['','{F}被困城中，火光冲天。'],['','白衣少年，踏火而来。'],['M','我说过，这一世，我来护你。']]],
+  [[['','次年春，凯旋的号角响彻长街。'],['M','{F}，{X}我带回来了。'],['M','这一次，想亲手为你戴上。'],['F','……那就，戴一辈子。'],['','{P}落满了花。这一年，她嫁给了他。']],
+   [['','三生石上，刻着两个名字。'],['M','前两世，我都没能留住你。'],['M','这一世，换我先找到你。'],['F','那你可要，找得再快一点。']]]
+ ]}
+};
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function makeDrama(){
+ var gk=rnd(Object.keys(G)),g=G[gk],F=rnd(g.F),M=rnd(g.M),P=rnd(g.P),X=rnd(g.X);
+ var f=function(s){return s.replace(/\{F\}/g,F).replace(/\{M\}/g,M).replace(/\{P\}/g,P).replace(/\{X\}/g,X)};
+ return {id:'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),img:rnd(g.img),t:f(rnd(g.T)),tag:gk,d:f(rnd(g.Dd)),c:F+' × '+M,gen:1,
+  eps:g.A.map(function(act){return rnd(act).map(function(l){return [l[0]==='F'?F:l[0]==='M'?M:'',f(l[1])]})})};
+}
+
 var $=function(s){return document.querySelector(s)};
 var P=JSON.parse(localStorage.getItem('kbr_drama')||'{}'),L=JSON.parse(localStorage.getItem('kbr_drama_like')||'{}');
+var GN=JSON.parse(localStorage.getItem('kbr_drama_gen')||'null');
+function ALL(){return D.concat(GN||[])}
+function refresh(){var keep=(GN||[]).filter(function(x){return P[x.id]>0&&P[x.id]<x.eps.length}).slice(0,4);var n=[];for(var i=0;i<4;i++){var x;do{x=makeDrama()}while(n.some(function(y){return y.t===x.t}));n.push(x)}GN=keep.concat(n);localStorage.setItem('kbr_drama_gen',JSON.stringify(GN))}
+if(!GN)refresh();
 function save(){localStorage.setItem('kbr_drama',JSON.stringify(P));localStorage.setItem('kbr_drama_like',JSON.stringify(L))}
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 if(window.top!==window){document.body.classList.add('inapp');$('#deskBtn').style.visibility='visible';$('#deskBtn').onclick=function(){parent.postMessage('closeApp','*')}}
 function home(){
- var h=D[new Date().getDate()%D.length];
+ var A=ALL(),h=A[Math.floor(Math.random()*A.length)];
  $('#hero').style.backgroundImage='url('+h.img+')';
  $('#hero').innerHTML='<div><small>今日推荐 · '+h.tag+'</small><b class="song">'+h.t+'</b><p>'+h.d+'</p></div>';
  $('#hero').onclick=function(){open(h.id)};
- $('#grid').innerHTML=D.map(function(d){var w=P[d.id]||0;return '<div class="po" data-id="'+d.id+'"><div class="im" style="background-image:url('+d.img+')"><i>'+d.tag+'</i><em>全'+d.eps.length+'集</em></div><b class="song">'+d.t+'</b><small>'+(w?'看到第 '+(w+1)+' 集':d.c)+'</small><div class="bar"><u style="width:'+((w)/d.eps.length*100)+'%"></u></div></div>'}).join('');
+ function card(d){var w=P[d.id]||0;return '<div class="po" data-id="'+d.id+'"><div class="im" style="background-image:url('+d.img+')"><i>'+d.tag+'</i><em>全'+d.eps.length+'集</em></div><b class="song">'+d.t+'</b><small>'+(w?'看到第 '+(w+1)+' 集':d.c)+'</small><div class="bar"><u style="width:'+((w)/d.eps.length*100)+'%"></u></div></div>'}
+ $('#grid').innerHTML=D.map(card).join('');
+ $('#grid2').innerHTML=GN.map(card).join('');
  document.querySelectorAll('.po').forEach(function(p){p.onclick=function(){open(p.dataset.id)}});
 }
 var cur=null,timer=null,idx=0,paused=false;
 var heart='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
 var list='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 12h8M8 15h5"/></svg>';
 function open(id,start){
- cur=D.find(function(d){return d.id===id});
+ cur=ALL().find(function(d){return d.id===id});
  var f=$('#feed');
  f.innerHTML=cur.eps.map(function(e,i){var k=cur.id+'_'+i;return '<div class="ep" data-i="'+i+'"><div class="bg" style="background-image:url('+cur.img+');background-position:'+(30+i*10)+'% center"></div><div class="sh"></div><div class="lines">'+e.map(function(l){return '<div class="ln'+(l[0]?'':' nar')+'">'+(l[0]?'<b>'+esc(l[0])+'</b>':'')+esc(l[1])+'</div>'}).join('')+'</div><div class="side"><button class="lk'+(L[k]?' on':'')+'" data-k="'+k+'">'+heart+'<span>'+(L[k]?'已喜欢':'喜欢')+'</span></button><button class="sel">'+list+'<span>选集</span></button></div><div class="info"><b>@空白日短剧</b><small>'+cur.t+' · 第 '+(i+1)+' 集 / 共 '+cur.eps.length+' 集</small></div><div class="prog"><u></u></div><div class="paused-ic">▶</div></div>'}).join('')+'<div class="ep"><div class="bg" style="background-image:url('+cur.img+');filter:blur(14px) brightness(.6)"></div><div class="end"><div class="song" style="font-size:22px;letter-spacing:4px">— 全剧终 —</div><div style="font-size:12px;opacity:.8">'+cur.c+'</div><button class="pill" id="again" style="margin-top:14px;color:#fff;background:#fff3;border-color:#fff6">从第一集重看</button><button class="pill" id="more" style="color:#fff;background:#fff3;border-color:#fff6">看看别的剧</button></div></div>';
  $('#ptl').textContent=cur.t;
@@ -177,5 +264,11 @@ function sheet(){paused=true;clearTimeout(timer);$('#shT').textContent=cur.t+' �
  $('#sheet').classList.add('on');$('#mask').classList.add('on')}
 function hide(){$('#sheet').classList.remove('on');$('#mask').classList.remove('on');paused=false}
 $('#mask').onclick=function(){hide();tick()};
+function doRefresh(){var b=$('#rf');b.innerHTML='生成中 <span class="spin">↻</span>';setTimeout(function(){refresh();home();b.innerHTML='换一批 ↻';$('#ptr').style.opacity=0;if(navigator.vibrate)navigator.vibrate(10)},600)}
+$('#rf').onclick=doRefresh;
+var hm=$('#home'),y0=null,dy=0;
+hm.addEventListener('touchstart',function(e){y0=hm.scrollTop<=0?e.touches[0].clientY:null;dy=0},{passive:true});
+hm.addEventListener('touchmove',function(e){if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>0){hm.style.transform='translateY('+Math.min(dy*.45,80)+'px)';$('#ptr').style.opacity=Math.min(dy/120,1);$('#ptr').textContent=dy>130?'↻ 松开刷新':'↓ 下拉刷新短剧'}},{passive:true});
+hm.addEventListener('touchend',function(){if(y0==null)return;hm.style.transform='';if(dy>130){$('#ptr').textContent='生成中…';doRefresh()}else $('#ptr').style.opacity=0;y0=null});
 home();
 </script></body></html>

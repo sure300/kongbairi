@@ -103,7 +103,7 @@ background:#ffffff55;-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-f
  <a class="a" style="left:calc(var(--u)*677)"><div class="cal"><b id="wk"></b><i id="dn"></i></div></a>
 </div>
 <script>
-const VER='7';
+const VER='8';
 async function chk(){try{const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});const x=await r.text();const m=x.match(/const VER='(\d+)'/);if(m&&m[1]!==VER)location.replace(location.pathname+'?v='+m[1]);}catch(e){}}
 function fit(){if(navigator.standalone||matchMedia('(display-mode:standalone)').matches){const H=Math.max(screen.height,innerHeight)+'px';document.documentElement.style.height=H;document.body.style.height=H;}}
 fit();addEventListener('resize',fit);addEventListener('orientationchange',fit);
