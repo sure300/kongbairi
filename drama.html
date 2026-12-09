@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>空白日短剧</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#fff7f8;color:#4a3f3c;font-family:-apple-system,"PingFang SC",sans-serif;overflow:hidden}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+.song{font-family:"Songti SC","STSong",serif}.serif{font-family:"Didot","Times New Roman",serif}
+/* home */
+#home{position:absolute;inset:0;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 16px) 18px 60px;background:linear-gradient(180deg,#fff4f6,#fffaf8 40%)}
+.inapp #home{padding-top:56px}
+.hd{display:flex;justify-content:space-between;align-items:center}
+.pill{font-size:11px;letter-spacing:1px;padding:7px 12px;border-radius:99px;border:1px solid #f2dde0;background:#fffc;color:#c58b93}
+.ttl{margin:20px 0 4px;font-size:30px;font-weight:400;letter-spacing:6px;color:#5a4446}
+.sub{font-size:11px;letter-spacing:3px;color:#c9aeb2;font-style:italic}
+.hero{margin:18px 0 22px;height:210px;border-radius:24px;background:center 30%/cover;position:relative;overflow:hidden;box-shadow:0 14px 30px #d79aa344}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#0007)}
+.hero div{position:absolute;left:18px;bottom:16px;right:18px;color:#fff;z-index:1}
+.hero small{font-size:10px;letter-spacing:2px;background:#ffffff33;padding:3px 8px;border-radius:99px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hero b{display:block;font-size:22px;font-weight:400;letter-spacing:3px;margin-top:8px}
+.hero p{font-size:11px;opacity:.85;margin-top:4px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 12px;font-size:14px;letter-spacing:2px}
+.sec span{font-size:10px;color:#c9aeb2;font-style:italic}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
+.po{cursor:pointer}
+.po .im{aspect-ratio:3/4.3;border-radius:16px;background:center/cover;position:relative;box-shadow:0 8px 18px #d79aa333;overflow:hidden}
+.po .im i{position:absolute;right:8px;top:8px;font-style:normal;font-size:9px;padding:3px 7px;border-radius:99px;background:#ff8fa3e6;color:#fff;letter-spacing:1px}
+.po .im em{position:absolute;left:8px;bottom:8px;font-style:normal;font-size:10px;color:#fff;text-shadow:0 1px 4px #0006}
+.po b{display:block;font-size:14px;font-weight:500;margin-top:8px;letter-spacing:1px}
+.po small{display:block;font-size:10px;color:#b9a3a6;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.po .bar{height:3px;border-radius:3px;background:#f6e3e6;margin-top:6px;overflow:hidden}.po .bar u{display:block;height:100%;background:#f3a3b2}
+/* player */
+#pl{position:absolute;inset:0;background:#000;display:none;z-index:5}
+#pl.on{display:block}
+#feed{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+#feed::-webkit-scrollbar{display:none}
+.ep{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
+.ep .bg{position:absolute;inset:-4%;background:center/cover;transform:scale(1.02)}
+.ep.play .bg{animation:kb 30s linear forwards}
+.ep:nth-child(2n).play .bg{animation-name:kb2}
+@keyframes kb{to{transform:scale(1.14) translate(-2%,-2%)}}
+@keyframes kb2{to{transform:scale(1.14) translate(2%,1%)}}
+.ep .sh{position:absolute;inset:0;background:linear-gradient(180deg,#0005 0%,transparent 22%,transparent 48%,#000b 100%)}
+.lines{position:absolute;left:18px;right:74px;bottom:calc(env(safe-area-inset-bottom) + 118px);display:flex;flex-direction:column;gap:8px}
+.ln{color:#fff;font-size:15px;line-height:1.6;text-shadow:0 1px 6px #000a;opacity:0;transform:translateY(10px);transition:all .5s}
+.ln.show{opacity:1;transform:none}
+.ln.old{opacity:.45}
+.ln b{font-weight:600;color:#ffd1da;margin-right:4px}
+.ln.nar{font-style:italic;color:#fff;font-size:13px;opacity:0}.ln.nar.show{opacity:.85}.ln.nar.old{opacity:.4}
+.info{position:absolute;left:18px;right:74px;bottom:calc(env(safe-area-inset-bottom) + 52px);color:#fff}
+.info b{font-size:15px;font-weight:600;letter-spacing:1px}
+.info small{display:block;font-size:11px;opacity:.75;margin-top:4px}
+.side{position:absolute;right:12px;bottom:calc(env(safe-area-inset-bottom) + 130px);display:flex;flex-direction:column;gap:18px;align-items:center;color:#fff;font-size:10px;text-align:center}
+.side button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;text-shadow:0 1px 4px #0008}
+.side svg{width:30px;height:30px;filter:drop-shadow(0 1px 3px #0006)}
+.side .on svg{fill:#ff6f8c;stroke:#ff6f8c}
+.prog{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 34px);height:2px;background:#ffffff33}
+.prog u{display:block;height:100%;width:0;background:#fff}
+.paused-ic{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#0004;display:none;align-items:center;justify-content:center;color:#fff;font-size:24px}
+.ep.paused .paused-ic{display:flex}
+.end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:10px;text-align:center}
+.top{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) 14px 0;display:flex;align-items:center;gap:10px;z-index:3;color:#fff}
+.inapp .top{padding-top:50px}
+.top button{font-size:26px;width:34px;height:34px;line-height:30px;text-shadow:0 1px 4px #0008}
+.top span{font-size:13px;letter-spacing:1px;text-shadow:0 1px 4px #0008}
+.hint{position:absolute;left:50%;top:60%;transform:translateX(-50%);color:#fff;font-size:11px;letter-spacing:2px;opacity:0;animation:ht 3s .5s;text-shadow:0 1px 4px #000a;pointer-events:none;z-index:3}
+@keyframes ht{0%,100%{opacity:0}20%,80%{opacity:.9}}
+/* sheet */
+#sheet{position:absolute;left:0;right:0;bottom:0;z-index:6;background:#fffafb;border-radius:22px 22px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom) + 20px);transform:translateY(105%);transition:transform .3s}
+#sheet.on{transform:none}
+#sheet h4{font-size:14px;font-weight:500;letter-spacing:1px;margin-bottom:4px}
+#sheet p{font-size:11px;color:#b9a3a6;margin-bottom:14px;line-height:1.6}
+.eps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.eps button{padding:12px 0;border-radius:10px;background:#f8ecee;font-size:13px;color:#7a6266}
+.eps button.cur{background:#f3a3b2;color:#fff}
+#mask{position:absolute;inset:0;z-index:5;background:#0005;display:none}#mask.on{display:block}
+</style></head><body>
+<div id="home">
+  <div class="hd"><button class="pill" id="deskBtn" style="visibility:hidden">‹ 桌面</button><span class="pill serif">♡ BLANK DAY DRAMA</span></div>
+  <h1 class="ttl song">空白日短剧</h1>
+  <div class="sub serif">a little drama for your blank day</div>
+  <div class="hero" id="hero"></div>
+  <div class="sec"><b style="font-weight:500">全部短剧</b><span class="serif">all series</span></div>
+  <div class="grid" id="grid"></div>
+</div>
+<div id="pl"><div class="top"><button id="back">‹</button><span id="ptl"></span></div><div id="feed"></div><div class="hint">上滑看下一集</div></div>
+<div id="mask"></div>
+<div id="sheet"><h4 id="shT"></h4><p id="shD"></p><div class="eps" id="shE"></div></div>
+<script>
+var D=[
+{id:'d1',img:'drama1.jpg',t:'雨天的钢琴声',tag:'甜宠',d:'暴雨天躲进旧琴房，遇见弹琴的学长。他说，这首曲子写给一个还没出现的人。',c:'林栀 × 温予',eps:[
+ [['','六月的雨来得很急。林栀抱着画板，冲进了学校最旧的那间琴房。'],['','琴房里有人。'],['温予','……你的伞，在滴水。'],['林栀','对、对不起！我马上走——'],['温予','外面雨这么大。坐吧，我弹完这首就好。']],
+ [['','他弹的曲子，她从没听过。温柔得像窗外的雨。'],['林栀','这首叫什么名字？'],['温予','还没有名字。'],['温予','写给一个……还没出现的人。'],['','林栀的心，莫名漏跳了一拍。']],
+ [['','第二天，林栀又“路过”了琴房。'],['温予','今天也没带伞？'],['林栀','……今天没下雨。'],['温予','嗯，我知道。'],['温予','所以你是来听琴的。'],['','她的耳朵，一下子红透了。']],
+ [['','一整个夏天，琴房里都多了一个画画的人。'],['','画板上，是一个弹琴的侧影。'],['温予','画的是谁？'],['林栀','不、不告诉你！'],['温予','那我猜猜。'],['温予','……画得比本人好看一点。']],
+ [['','毕业那天，又下雨了。'],['温予','那首曲子，我想好名字了。'],['林栀','叫什么？'],['温予','《林栀》。'],['温予','她出现了，就在我面前。'],['','窗外的雨还在下。这一次，她没有想走。']]
+]},
+{id:'d2',img:'drama2.jpg',t:'总裁的草莓蛋糕',tag:'霸总',d:'咖啡店打工的她，每天被冷脸总裁点同一款草莓蛋糕。直到某天，他说要买下整家店。',c:'沈棠 × 顾言深',eps:[
+ [['','“春日 Café”每天下午三点，都会来一位西装男人。'],['顾言深','草莓蛋糕，一份。'],['沈棠','先生，您已经连续点了三十天了哦。'],['顾言深','有问题？'],['沈棠','没、没有！祝您用餐愉快～']],
+ [['','同事悄悄告诉她：那是顾氏集团的总裁。'],['沈棠','总裁为什么天天来吃蛋糕啊……'],['','三点整，门铃响了。'],['顾言深','今天的蛋糕，是你做的？'],['沈棠','是……不好吃吗？'],['顾言深','……奶油少了。下次多放。']],
+ [['','这天，咖啡店贴出了停业通知。'],['沈棠','店长说，房东要把这里卖掉了……'],['顾言深','卖给谁？'],['沈棠','不知道。以后……做不了蛋糕给您了。'],['','他沉默了很久，没有说话。']],
+ [['','第二天，新房东来了。'],['','西装，冷脸，手里拿着合同。'],['沈棠','怎么是你？！'],['顾言深','我买下了这家店。'],['顾言深','条件只有一个——'],['顾言深','每天三点，草莓蛋糕，你亲手做。']],
+ [['沈棠','你一个大总裁，为了蛋糕买下一家店？'],['顾言深','不是为了蛋糕。'],['','他把一张旧照片放在柜台上。'],['','照片里，扎马尾的小女孩，把草莓分给了哭鼻子的男孩。'],['顾言深','十五年前，你欠我一颗草莓。'],['顾言深','现在，我来收利息了。']]
+]},
+{id:'d3',img:'drama3.jpg',t:'夏天的单车后座',tag:'青春',d:'十七岁的夏天，河边的单车，一瓶分着喝的汽水。那年没说出口的话，后来怎样了？',c:'许眠 × 陆遥',eps:[
+ [['','十七岁的夏天，傍晚六点，河边的风是橘子味的。'],['陆遥','许眠！上车！'],['许眠','我可以自己走回家的。'],['陆遥','你家和我家顺路。'],['许眠','……明明是反方向。']],
+ [['','单车后座，一瓶汽水，两根吸管。'],['陆遥','你考试第几名？'],['许眠','第二。'],['陆遥','第一是谁？'],['许眠','……你。'],['陆遥','那我们下次换一换。我想看你开心。']],
+ [['','高考前一晚，他在楼下按了三次车铃。'],['陆遥','我要去北方的学校了。'],['许眠','……嗯，我知道。'],['陆遥','你呢？'],['许眠','南方。'],['','那天的汽水，好像没有那么甜了。']],
+ [['','四年里，他们每年夏天都会写一封信。'],['','信里只聊天气、考试和食堂。'],['','谁都没有提，那年河边想说的话。'],['许眠','（今年的信，好晚啊……）'],['','那一年，信没有来。']],
+ [['','二十二岁的夏天，傍晚六点，河边。'],['','车铃响了三次。'],['陆遥','许眠，上车。'],['许眠','……你怎么回来了？'],['陆遥','那年没说的话，信里写不下。'],['陆遥','我喜欢你。从后座第一次坐上你开始。']]
+]},
+{id:'d4',img:'drama4.jpg',t:'桃花落时见将军',tag:'古言',d:'桃花宴上，公主的发簪落了。接住它的白衣将军，是三年前她亲手救下的少年。',c:'长宁 × 萧珩',eps:[
+ [['','大雍三年，宫中桃花宴。'],['','长宁公主的发簪，被风吹落了。'],['萧珩','殿下，您的簪子。'],['长宁','你是……新回京的萧将军？'],['萧珩','臣萧珩。殿下……不记得臣了？']],
+ [['','长宁想起来了。'],['','三年前的雪夜，她在宫门外捡回一个受伤的少年。'],['长宁','是你？那时你连名字都不肯说。'],['萧珩','那时臣一无所有，不敢说。'],['萧珩','如今，臣回来了。']],
+ [['','朝中传来消息：北狄求亲，点名长宁公主。'],['长宁','父皇……已经答应了吗？'],['','萧珩跪在大殿上，一跪就是一整夜。'],['萧珩','臣愿领兵北上。'],['萧珩','只求陛下，留公主在京城。']],
+ [['','出征前夜，桃花又开了。'],['长宁','萧珩，你要活着回来。'],['萧珩','殿下这是在担心臣？'],['长宁','……本宫只是，还有支簪子没送出去。'],['','她把那支桃花簪，轻轻放进他的掌心。']],
+ [['','次年春，北境大捷。'],['','白衣将军，策马入城。'],['萧珩','殿下，簪子，臣带回来了。'],['萧珩','这一次，想亲手为您戴上。'],['长宁','……那就，戴一辈子。'],['','桃花落满长街。这一年，长宁公主出嫁了。']]
+]}
+];
+var $=function(s){return document.querySelector(s)};
+var P=JSON.parse(localStorage.getItem('kbr_drama')||'{}'),L=JSON.parse(localStorage.getItem('kbr_drama_like')||'{}');
+function save(){localStorage.setItem('kbr_drama',JSON.stringify(P));localStorage.setItem('kbr_drama_like',JSON.stringify(L))}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+if(window.top!==window){document.body.classList.add('inapp');$('#deskBtn').style.visibility='visible';$('#deskBtn').onclick=function(){parent.postMessage('closeApp','*')}}
+function home(){
+ var h=D[new Date().getDate()%D.length];
+ $('#hero').style.backgroundImage='url('+h.img+')';
+ $('#hero').innerHTML='<div><small>今日推荐 · '+h.tag+'</small><b class="song">'+h.t+'</b><p>'+h.d+'</p></div>';
+ $('#hero').onclick=function(){open(h.id)};
+ $('#grid').innerHTML=D.map(function(d){var w=P[d.id]||0;return '<div class="po" data-id="'+d.id+'"><div class="im" style="background-image:url('+d.img+')"><i>'+d.tag+'</i><em>全'+d.eps.length+'集</em></div><b class="song">'+d.t+'</b><small>'+(w?'看到第 '+(w+1)+' 集':d.c)+'</small><div class="bar"><u style="width:'+((w)/d.eps.length*100)+'%"></u></div></div>'}).join('');
+ document.querySelectorAll('.po').forEach(function(p){p.onclick=function(){open(p.dataset.id)}});
+}
+var cur=null,timer=null,idx=0,paused=false;
+var heart='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+var list='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 12h8M8 15h5"/></svg>';
+function open(id,start){
+ cur=D.find(function(d){return d.id===id});
+ var f=$('#feed');
+ f.innerHTML=cur.eps.map(function(e,i){var k=cur.id+'_'+i;return '<div class="ep" data-i="'+i+'"><div class="bg" style="background-image:url('+cur.img+');background-position:'+(30+i*10)+'% center"></div><div class="sh"></div><div class="lines">'+e.map(function(l){return '<div class="ln'+(l[0]?'':' nar')+'">'+(l[0]?'<b>'+esc(l[0])+'</b>':'')+esc(l[1])+'</div>'}).join('')+'</div><div class="side"><button class="lk'+(L[k]?' on':'')+'" data-k="'+k+'">'+heart+'<span>'+(L[k]?'已喜欢':'喜欢')+'</span></button><button class="sel">'+list+'<span>选集</span></button></div><div class="info"><b>@空白日短剧</b><small>'+cur.t+' · 第 '+(i+1)+' 集 / 共 '+cur.eps.length+' 集</small></div><div class="prog"><u></u></div><div class="paused-ic">▶</div></div>'}).join('')+'<div class="ep"><div class="bg" style="background-image:url('+cur.img+');filter:blur(14px) brightness(.6)"></div><div class="end"><div class="song" style="font-size:22px;letter-spacing:4px">— 全剧终 —</div><div style="font-size:12px;opacity:.8">'+cur.c+'</div><button class="pill" id="again" style="margin-top:14px;color:#fff;background:#fff3;border-color:#fff6">从第一集重看</button><button class="pill" id="more" style="color:#fff;background:#fff3;border-color:#fff6">看看别的剧</button></div></div>';
+ $('#ptl').textContent=cur.t;
+ $('#pl').classList.add('on');
+ var s=start!=null?start:(P[cur.id]||0);if(s>=cur.eps.length)s=0;
+ f.scrollTop=s*f.clientHeight;
+ f.querySelectorAll('.lk').forEach(function(b){b.onclick=function(e){e.stopPropagation();var k=b.dataset.k;L[k]=!L[k];save();b.classList.toggle('on',L[k]);b.querySelector('span').textContent=L[k]?'已喜欢':'喜欢'}});
+ f.querySelectorAll('.sel').forEach(function(b){b.onclick=function(e){e.stopPropagation();sheet()}});
+ f.querySelectorAll('.ep[data-i]').forEach(function(ep){ep.onclick=function(){paused=!paused;ep.classList.toggle('paused',paused);if(!paused)tick()}});
+ $('#again').onclick=function(){f.scrollTo({top:0,behavior:'smooth'})};
+ $('#more').onclick=close;
+ play(s);
+}
+function play(i){
+ idx=i;paused=false;clearTimeout(timer);
+ document.querySelectorAll('.ep').forEach(function(e){e.classList.remove('play','paused')});
+ var ep=document.querySelector('.ep[data-i="'+i+'"]');if(!ep)return;
+ ep.classList.add('play');
+ ep.querySelectorAll('.ln').forEach(function(l){l.classList.remove('show','old');l.style.display=''});
+ ep.querySelector('.prog u').style.width='0';
+ ep._n=0;P[cur.id]=Math.max(P[cur.id]||0,i);save();
+ timer=setTimeout(tick,600);
+}
+function tick(){
+ if(paused)return;clearTimeout(timer);
+ var ep=document.querySelector('.ep[data-i="'+idx+'"]');if(!ep)return;
+ var ls=ep.querySelectorAll('.ln'),n=ep._n;
+ if(n<ls.length){if(n>0)ls[n-1].classList.add('old');if(n>2)ls[n-3].style.display='none';ls[n].style.display='';ls[n].classList.add('show');ep._n=n+1;
+  ep.querySelector('.prog u').style.transition='width 2.6s linear';ep.querySelector('.prog u').style.width=((n+1)/ls.length*100)+'%';
+  timer=setTimeout(tick,1200+ls[n].textContent.length*110);}
+ else{P[cur.id]=idx+1;save();timer=setTimeout(function(){var f=$('#feed');f.scrollTo({top:(idx+1)*f.clientHeight,behavior:'smooth'})},1800)}
+}
+var st;$('#feed').addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){var f=$('#feed'),i=Math.round(f.scrollTop/f.clientHeight);if(cur&&i!==idx&&i<cur.eps.length){play(i)}else if(cur&&i>=cur.eps.length){clearTimeout(timer);idx=i;P[cur.id]=cur.eps.length;save()}},120)});
+function close(){clearTimeout(timer);$('#pl').classList.remove('on');cur=null;home()}
+$('#back').onclick=close;
+function sheet(){paused=true;clearTimeout(timer);$('#shT').textContent=cur.t+' · 全'+cur.eps.length+'集';$('#shD').textContent=cur.d;
+ $('#shE').innerHTML=cur.eps.map(function(_,i){return '<button class="'+(i===idx?'cur':'')+'" data-i="'+i+'">'+(i+1)+'</button>'}).join('');
+ $('#shE').querySelectorAll('button').forEach(function(b){b.onclick=function(){hide();var f=$('#feed');f.scrollTop=+b.dataset.i*f.clientHeight;play(+b.dataset.i)}});
+ $('#sheet').classList.add('on');$('#mask').classList.add('on')}
+function hide(){$('#sheet').classList.remove('on');$('#mask').classList.remove('on');paused=false}
+$('#mask').onclick=function(){hide();tick()};
+home();
+</script></body></html>

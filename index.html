@@ -88,7 +88,7 @@ background:#ffffff55;-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-f
   <div style="position:absolute;left:calc(var(--u)*16);right:calc(var(--u)*16);top:calc(var(--u)*250);height:calc(var(--u)*110);border:2px solid #fbe3e9;border-radius:calc(var(--u)*22);padding:calc(var(--u)*16) calc(var(--u)*20);font-size:calc(var(--u)*22);color:#f2b3c1">
    <div>&gt;&gt;&gt; 收到一条新の通知</div><div style="text-align:center;margin-top:calc(var(--u)*10);color:#c9bfc3">.⋆⑅♪🖇️🤍 𝓛𝓸♡𝓮⋆.</div></div></div>
  <a class="a" style="left:calc(var(--u)*507);top:calc(var(--u)*668)"><img src="settings.png"><span>设置</span></a>
- <a class="a" style="left:calc(var(--u)*725);top:calc(var(--u)*668)"><img src="hongguo.png"><span>红果短剧</span></a>
+ <a class="a" id="dramaApp" style="left:calc(var(--u)*725);top:calc(var(--u)*668)"><img src="drama-icon.jpg"><span>空白日短剧</span></a>
  <a class="a" style="left:calc(var(--u)*507);top:calc(var(--u)*905)"><img src="taobao.png"><span>淘宝</span></a>
  <a class="a" style="left:calc(var(--u)*725);top:calc(var(--u)*905)"><img src="qishui.png"><span>汽水音乐</span></a>
  <a class="a" id="gachaApp" style="left:calc(var(--u)*70);top:calc(var(--u)*1142)"><img src="gacha-icon.svg"><span>抽卡机</span></a>
@@ -103,7 +103,7 @@ background:#ffffff55;-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-f
  <a class="a" style="left:calc(var(--u)*677)"><div class="cal"><b id="wk"></b><i id="dn"></i></div></a>
 </div>
 <script>
-const VER='6';
+const VER='7';
 async function chk(){try{const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});const x=await r.text();const m=x.match(/const VER='(\d+)'/);if(m&&m[1]!==VER)location.replace(location.pathname+'?v='+m[1]);}catch(e){}}
 function fit(){if(navigator.standalone||matchMedia('(display-mode:standalone)').matches){const H=Math.max(screen.height,innerHeight)+'px';document.documentElement.style.height=H;document.body.style.height=H;}}
 fit();addEventListener('resize',fit);addEventListener('orientationchange',fit);
@@ -112,6 +112,7 @@ const app=document.getElementById('app'),appf=document.getElementById('appf');
 function openApp(src){if(!appf.src.includes(src))appf.src=src+'?v='+VER;app.classList.add('on')}
 function closeApp(){app.classList.remove('on')}
 document.getElementById('gachaApp').onclick=()=>openApp('gacha.html');
+document.getElementById('dramaApp').onclick=()=>openApp('drama.html');
 document.getElementById('hb').onclick=closeApp;
 let y0=null;document.getElementById('hb').addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
 document.getElementById('hb').addEventListener('touchend',e=>{if(y0!==null&&y0-e.changedTouches[0].clientY>20)closeApp();y0=null});
