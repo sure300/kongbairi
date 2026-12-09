@@ -27,6 +27,11 @@ background:#ffffff55;-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-f
 .cal i{display:block;font-style:normal;font-size:calc(var(--u)*82);font-weight:300;line-height:1}
 #dots{position:fixed;left:50%;bottom:calc(var(--u)*338);transform:translateX(-50%);height:calc(var(--u)*66);padding:0 calc(var(--u)*30);border-radius:999px;background:#0000000f;display:flex;align-items:center;gap:calc(var(--u)*16);font-size:calc(var(--u)*30);color:#555}
 #dots i{width:calc(var(--u)*16);height:calc(var(--u)*16);border-radius:50%;background:#0003}#dots i.on{background:#000a}
+#app{position:fixed;inset:0;z-index:30;background:#fbf6f1;transform:scale(.2);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.9,.3,1),opacity .25s;border-radius:40px;overflow:hidden}
+#app.on{transform:none;opacity:1;pointer-events:auto;border-radius:0}
+#app iframe{width:100%;height:100%;border:0;display:block}
+#hb{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 6px);transform:translateX(-50%);width:140px;height:24px;display:flex;align-items:center;justify-content:center;z-index:2}
+#hb:after{content:"";width:134px;height:5px;border-radius:9px;background:#0005}
 @media (display-mode:standalone){html,body{height:calc(100vh + env(safe-area-inset-top))}}
 </style></head><body>
 <div id="s">
@@ -86,8 +91,10 @@ background:#ffffff55;-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-f
  <a class="a" style="left:calc(var(--u)*725);top:calc(var(--u)*668)"><img src="hongguo.png"><span>红果短剧</span></a>
  <a class="a" style="left:calc(var(--u)*507);top:calc(var(--u)*905)"><img src="taobao.png"><span>淘宝</span></a>
  <a class="a" style="left:calc(var(--u)*725);top:calc(var(--u)*905)"><img src="qishui.png"><span>汽水音乐</span></a>
+ <a class="a" id="gachaApp" style="left:calc(var(--u)*70);top:calc(var(--u)*1142)"><img src="gacha-icon.svg"><span>抽卡机</span></a>
 </div>
 </div>
+<div id="app"><iframe id="appf" title="抽卡机"></iframe><div id="hb"></div></div>
 <div id="dots"><i class="on"></i><i></i></div>
 <div id="dock">
  <a class="a" style="left:calc(var(--u)*53)"><img src="phone.png"></a>
@@ -96,11 +103,19 @@ background:#ffffff55;-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-f
  <a class="a" style="left:calc(var(--u)*677)"><div class="cal"><b id="wk"></b><i id="dn"></i></div></a>
 </div>
 <script>
-const VER='5';
+const VER='6';
 async function chk(){try{const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});const x=await r.text();const m=x.match(/const VER='(\d+)'/);if(m&&m[1]!==VER)location.replace(location.pathname+'?v='+m[1]);}catch(e){}}
 function fit(){if(navigator.standalone||matchMedia('(display-mode:standalone)').matches){const H=Math.max(screen.height,innerHeight)+'px';document.documentElement.style.height=H;document.body.style.height=H;}}
 fit();addEventListener('resize',fit);addEventListener('orientationchange',fit);
-chk();setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
+chk();setInterval(chk,60000);
+const app=document.getElementById('app'),appf=document.getElementById('appf');
+function openApp(src){if(!appf.src.includes(src))appf.src=src+'?v='+VER;app.classList.add('on')}
+function closeApp(){app.classList.remove('on')}
+document.getElementById('gachaApp').onclick=()=>openApp('gacha.html');
+document.getElementById('hb').onclick=closeApp;
+let y0=null;document.getElementById('hb').addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
+document.getElementById('hb').addEventListener('touchend',e=>{if(y0!==null&&y0-e.changedTouches[0].clientY>20)closeApp();y0=null});
+addEventListener('message',e=>{if(e.data==='closeApp')closeApp()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
 
 const s=document.getElementById('s'),d=[...document.querySelectorAll('#dots i')];
 s.addEventListener('scroll',()=>{const k=Math.round(s.scrollLeft/innerWidth);d.forEach((e,i)=>e.classList.toggle('on',i==k))});

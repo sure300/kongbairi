@@ -146,13 +146,14 @@ button{cursor:pointer;border:0;background:none}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 30px);transform:translateX(-50%);background:#5a4744e0;color:#fff;font-size:12px;padding:9px 18px;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:40;white-space:nowrap;letter-spacing:1px}
 .foot{text-align:center;margin-top:30px;font-size:10px;letter-spacing:4px;color:#d8c2bd;font-style:italic}
 input[type=file]{display:none}
+.inapp .wrap{padding-top:58px;padding-bottom:60px}
 .cr{display:none}body.creator .cr{display:block}body.creator .vw{display:none}
 </style>
 </head>
 <body>
 <div class="dots"></div>
 <div class="wrap">
-  <div class="top"><span class="serif">BLANK DAY · No.001</span><button class="mode" id="modeBtn">✦ 作者模式</button></div>
+  <div class="top"><span><button class="mode" id="homeBtn" style="display:none;margin-right:8px">‹ 桌面</button><span class="serif">BLANK DAY · No.001</span></span><button class="mode" id="modeBtn">✦ 作者模式</button></div>
   <div class="hero">
     <small class="serif">a little story capsule</small>
     <h1 class="song">空白日</h1>
@@ -307,6 +308,7 @@ $('#imp').onclick=function(){$('#impf').click()};
 $('#impf').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result),L=j.pool||j;if(!Array.isArray(L))throw 0;var ids={};pool.forEach(function(c){ids[c.id]=1});var n=0;L.forEach(function(c){if(c&&c.n&&!ids[c.id]){c.id=c.id||('c'+Math.random().toString(36).slice(2));pool.push(c);n++}});sv(K.pool,pool);cnt();plist();toast('导入了 '+n+' 张')}catch(e){toast('这个文件读不了')}};r.readAsText(f);this.value=''};
 $('#ov').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on')});
 
+if(window.top!==window){document.body.classList.add('inapp');$('#homeBtn').style.display='inline-block';$('#homeBtn').onclick=function(){parent.postMessage('closeApp','*')}}
 setMode();cnt();album();plist();
 </script>
 </body>
