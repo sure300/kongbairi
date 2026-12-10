@@ -87,7 +87,7 @@ background:#ffffff55;-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-f
    <div class="pill" style="height:calc(var(--u)*50);border:2px solid #f7e2e8;justify-content:center;border-left:calc(var(--u)*8) solid #fad3dd">3°C <span style="color:#f6c2cf;margin-left:6px">♥</span></div></div>
   <div style="position:absolute;left:calc(var(--u)*16);right:calc(var(--u)*16);top:calc(var(--u)*250);height:calc(var(--u)*110);border:2px solid #fbe3e9;border-radius:calc(var(--u)*22);padding:calc(var(--u)*16) calc(var(--u)*20);font-size:calc(var(--u)*22);color:#f2b3c1">
    <div>&gt;&gt;&gt; 收到一条新の通知</div><div style="text-align:center;margin-top:calc(var(--u)*10);color:#c9bfc3">.⋆⑅♪🖇️🤍 𝓛𝓸♡𝓮⋆.</div></div></div>
- <a class="a" style="left:calc(var(--u)*507);top:calc(var(--u)*668)"><img src="settings.png"><span>设置</span></a>
+ <a class="a" id="setApp" style="left:calc(var(--u)*507);top:calc(var(--u)*668)"><img src="settings.png"><span>设置</span></a>
  <a class="a" id="dramaApp" style="left:calc(var(--u)*725);top:calc(var(--u)*668)"><img src="drama-icon.jpg"><span>空白日短剧</span></a>
  <a class="a" style="left:calc(var(--u)*507);top:calc(var(--u)*905)"><img src="taobao.png"><span>淘宝</span></a>
  <a class="a" style="left:calc(var(--u)*725);top:calc(var(--u)*905)"><img src="qishui.png"><span>汽水音乐</span></a>
@@ -103,7 +103,7 @@ background:#ffffff55;-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-f
  <a class="a" style="left:calc(var(--u)*677)"><div class="cal"><b id="wk"></b><i id="dn"></i></div></a>
 </div>
 <script>
-const VER='10';
+const VER='11';
 async function chk(){try{const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});const x=await r.text();const m=x.match(/const VER='(\d+)'/);if(m&&m[1]!==VER)location.replace(location.pathname+'?v='+m[1]);}catch(e){}}
 function fit(){if(navigator.standalone||matchMedia('(display-mode:standalone)').matches){const H=Math.max(screen.height,innerHeight)+'px';document.documentElement.style.height=H;document.body.style.height=H;}}
 fit();addEventListener('resize',fit);addEventListener('orientationchange',fit);
@@ -117,7 +117,8 @@ document.getElementById('xhsApp').onclick=document.getElementById('xhsW').onclic
 document.getElementById('hb').onclick=closeApp;
 let y0=null;document.getElementById('hb').addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
 document.getElementById('hb').addEventListener('touchend',e=>{if(y0!==null&&y0-e.changedTouches[0].clientY>20)closeApp();y0=null});
-addEventListener('message',e=>{if(e.data==='closeApp')closeApp()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
+addEventListener('message',e=>{if(e.data==='closeApp')closeApp();else if(typeof e.data==='string'&&e.data.indexOf('openApp:')===0){appf.src='';openApp(e.data.slice(8))}});
+document.getElementById('setApp').onclick=()=>openApp('settings.html');document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
 
 const s=document.getElementById('s'),d=[...document.querySelectorAll('#dots i')];
 s.addEventListener('scroll',()=>{const k=Math.round(s.scrollLeft/innerWidth);d.forEach((e,i)=>e.classList.toggle('on',i==k))});

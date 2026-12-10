@@ -98,6 +98,7 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 <div id="pl"><div class="top"><button id="back">‹</button><span id="ptl"></span></div><div id="feed"></div><div class="hint">上滑看下一集</div></div>
 <div id="mask"></div>
 <div id="sheet"><h4 id="shT"></h4><p id="shD"></p><div class="eps" id="shE"></div></div>
+<script src="kbr-ai.js?v=11"></script>
 <script>
 var D=[
 {id:'d1',img:'drama1.jpg',t:'雨天的钢琴声',tag:'甜宠',d:'暴雨天躲进旧琴房，遇见弹琴的学长。他说，这首曲子写给一个还没出现的人。',c:'林栀 × 温予',eps:[
@@ -231,13 +232,13 @@ function open(id,start){
  f.scrollTop=s*f.clientHeight;
  f.querySelectorAll('.lk').forEach(function(b){b.onclick=function(e){e.stopPropagation();var k=b.dataset.k;L[k]=!L[k];save();b.classList.toggle('on',L[k]);b.querySelector('span').textContent=L[k]?'已喜欢':'喜欢'}});
  f.querySelectorAll('.sel').forEach(function(b){b.onclick=function(e){e.stopPropagation();sheet()}});
- f.querySelectorAll('.ep[data-i]').forEach(function(ep){ep.onclick=function(){paused=!paused;ep.classList.toggle('paused',paused);if(!paused)tick()}});
+ f.querySelectorAll('.ep[data-i]').forEach(function(ep){ep.onclick=function(){paused=!paused;if(paused){sTok++;KBR.stop()}ep.classList.toggle('paused',paused);if(!paused)tick()}});
  $('#again').onclick=function(){f.scrollTo({top:0,behavior:'smooth'})};
  $('#more').onclick=close;
  play(s);
 }
 function play(i){
- idx=i;paused=false;clearTimeout(timer);
+ idx=i;paused=false;clearTimeout(timer);sTok++;KBR.stop();
  document.querySelectorAll('.ep').forEach(function(e){e.classList.remove('play','paused')});
  var ep=document.querySelector('.ep[data-i="'+i+'"]');if(!ep)return;
  ep.classList.add('play');
@@ -252,11 +253,13 @@ function tick(){
  var ls=ep.querySelectorAll('.ln'),n=ep._n;
  if(n<ls.length){if(n>0)ls[n-1].classList.add('old');if(n>2)ls[n-3].style.display='none';ls[n].style.display='';ls[n].classList.add('show');ep._n=n+1;
   ep.querySelector('.prog u').style.transition='width 2.6s linear';ep.querySelector('.prog u').style.width=((n+1)/ls.length*100)+'%';
-  timer=setTimeout(tick,1200+ls[n].textContent.length*110);}
+  var ln=ls[n],sp=ln.querySelector('b'),tx=ln.lastChild.textContent,pr=(cur.c||'').split(' × ');
+  if(ttsOn()){var tok=++sTok;KBR.speak(tx,{female:sp&&sp.textContent===pr[0],male:sp&&sp.textContent===pr[1]}).then(function(){if(tok===sTok&&!paused)timer=setTimeout(tick,350)}).catch(function(e){ttsErr=1;toast2('配音出错：'+e.message);if(tok===sTok&&!paused)timer=setTimeout(tick,800)})}
+  else timer=setTimeout(tick,1200+ln.textContent.length*110);}
  else{P[cur.id]=idx+1;save();timer=setTimeout(function(){var f=$('#feed');f.scrollTo({top:(idx+1)*f.clientHeight,behavior:'smooth'})},1800)}
 }
 var st;$('#feed').addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){var f=$('#feed'),i=Math.round(f.scrollTop/f.clientHeight);if(cur&&i!==idx&&i<cur.eps.length){play(i)}else if(cur&&i>=cur.eps.length){clearTimeout(timer);idx=i;P[cur.id]=cur.eps.length;save()}},120)});
-function close(){clearTimeout(timer);$('#pl').classList.remove('on');cur=null;home()}
+function close(){clearTimeout(timer);sTok++;KBR.stop();$('#pl').classList.remove('on');cur=null;home()}
 $('#back').onclick=close;
 function sheet(){paused=true;clearTimeout(timer);$('#shT').textContent=cur.t+' · 全'+cur.eps.length+'集';$('#shD').textContent=cur.d;
  $('#shE').innerHTML=cur.eps.map(function(_,i){return '<button class="'+(i===idx?'cur':'')+'" data-i="'+i+'">'+(i+1)+'</button>'}).join('');
@@ -264,7 +267,24 @@ function sheet(){paused=true;clearTimeout(timer);$('#shT').textContent=cur.t+' �
  $('#sheet').classList.add('on');$('#mask').classList.add('on')}
 function hide(){$('#sheet').classList.remove('on');$('#mask').classList.remove('on');paused=false}
 $('#mask').onclick=function(){hide();tick()};
-function doRefresh(){var b=$('#rf');b.innerHTML='生成中 <span class="spin">↻</span>';setTimeout(function(){refresh();home();b.innerHTML='换一批 ↻';$('#ptr').style.opacity=0;if(navigator.vibrate)navigator.vibrate(10)},600)}
+var sTok=0,ttsErr=0;
+function ttsOn(){return !ttsErr&&KBR.app('drama').tts&&KBR.hasTts()}
+function toast2(t){var e=document.getElementById('t2');if(!e){e=document.createElement('div');e.id='t2';e.style.cssText='position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);background:#000b;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:99;max-width:80%;text-align:center;transition:opacity .2s';document.body.appendChild(e)}e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(function(){e.style.opacity=0},2200)}
+function aiDramas(){
+ var A=KBR.app('drama'),n=A.n||2;
+ var sys='你是短剧编剧。写'+n+'部竖屏文字短剧，题材从 甜宠/霸总/青春/古言 里选，每部不一样。每部正好5集，每集4到6句。只输出JSON数组，不要别的文字。每项格式：{"t":"剧名(10字内)","tag":"甜宠|霸总|青春|古言","d":"一句话简介(40字内)","F":"女主名","M":"男主名","eps":[[["F","台词"],["M","台词"],["","旁白"]],...5集]}。说话人只能是 "F"、"M" 或 ""（旁白）。台词要短、有画面感、有反转和心动点。';
+ return KBR.json([{role:'system',content:sys},{role:'user',content:'现在写，要新鲜，不要俗套名字'}],3500).then(function(arr){
+  if(!Array.isArray(arr))arr=[arr];
+  return arr.filter(function(x){return x&&x.t&&Array.isArray(x.eps)&&x.eps.length}).map(function(x){var tag=G[x.tag]?x.tag:rnd(Object.keys(G)),F=x.F||'她',M=x.M||'他';
+   return {id:'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),img:rnd(G[tag].img),t:String(x.t),tag:tag,d:String(x.d||''),c:F+' × '+M,gen:1,ai:1,
+    eps:x.eps.map(function(ep){return (Array.isArray(ep)?ep:[]).map(function(l){l=Array.isArray(l)?l:['',String(l)];return [l[0]==='F'?F:l[0]==='M'?M:'',String(l[1]||'')]})})}});
+ });
+}
+function posters(list){if(!KBR.app('drama').img||!KBR.hasImg())return;var i=0;(function nx(){if(i>=list.length)return;var d=list[i++];
+ KBR.image('竖版短剧海报，电影感，'+d.tag+'题材，唯美，无文字。剧情：'+d.d).then(function(src){d.img=src;try{localStorage.setItem('kbr_drama_gen',JSON.stringify(GN))}catch(e){d.img=rnd(G[d.tag].img)}if(!cur)home();nx()}).catch(function(e){toast2('海报生成失败：'+e.message)})})()}
+function doRefresh(){var b=$('#rf');b.innerHTML='生成中 <span class="spin">↻</span>';
+ if(KBR.app('drama').ai&&KBR.hasChat()){aiDramas().then(function(list){if(!list.length)throw new Error('没写出来');var keep=(GN||[]).filter(function(x){return P[x.id]>0&&P[x.id]<x.eps.length}).slice(0,4);GN=list.concat(keep);localStorage.setItem('kbr_drama_gen',JSON.stringify(GN));home();b.innerHTML='换一批 ↻';$('#ptr').style.opacity=0;toast2('AI 写好了 '+list.length+' 部新短剧 ✨');posters(list)}).catch(function(e){toast2('AI 出错：'+e.message+'，先用内置剧本');refresh();home();b.innerHTML='换一批 ↻';$('#ptr').style.opacity=0});return}
+ setTimeout(function(){refresh();home();b.innerHTML='换一批 ↻';$('#ptr').style.opacity=0;if(navigator.vibrate)navigator.vibrate(10)},600)}
 $('#rf').onclick=doRefresh;
 var hm=$('#home'),y0=null,dy=0;
 hm.addEventListener('touchstart',function(e){y0=hm.scrollTop<=0?e.touches[0].clientY:null;dy=0},{passive:true});

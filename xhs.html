@@ -144,7 +144,7 @@ textarea.fi{min-height:70px;resize:none;line-height:1.5}
   <div class="me">
    <div class="row"><div id="meav" style="border:2px solid #fff;border-radius:50%;line-height:0"></div>
     <div><div class="nm" id="menm"></div><div class="id">小红书号：kbr0772</div></div>
-    <button class="ed" id="edMe">编辑资料</button><button class="ed" id="apiBtn" style="margin-left:8px">⚙︎ API</button></div>
+    <button class="ed" id="edMe">编辑资料</button><button class="ed" id="apiBtn" style="margin-left:8px">⚙︎ 设置</button></div>
    <div class="bio" id="mebio"></div>
    <div class="st"><div><b id="sFol">0</b>关注</div><div><b id="sFan">0</b>粉丝</div><div><b id="sLk">0</b>获赞与收藏</div></div>
   </div>
@@ -219,18 +219,9 @@ textarea.fi{min-height:70px;resize:none;line-height:1.5}
  <div class="fl">简介</div><textarea class="fi" id="edBio" maxlength="80"></textarea>
  <div class="btns"><button id="edCancel">取消</button><button class="red" id="edSave">保存</button></div>
 </div></div>
-<div class="sheet" id="apiSheet"><div class="pn">
- <h3>API 设置</h3>
- <div style="font-size:12px;color:#999;line-height:1.6">填 OpenAI 兼容接口（OpenAI、DeepSeek、硅基流动、各种中转都行）。填好后刷新会让 AI 按角色人设写新笔记，评论和回复也由 AI 来写。不填就用内置内容刷新。Key 只存在你这台手机上。</div>
- <div class="fl">API 地址</div><input class="fi" id="apUrl" placeholder="https://api.deepseek.com/v1" autocapitalize="off" autocorrect="off">
- <div class="fl">API Key</div><input class="fi" id="apKey" type="password" placeholder="sk-..." autocapitalize="off" autocorrect="off">
- <div class="fl">模型</div><input class="fi" id="apModel" placeholder="deepseek-chat" autocapitalize="off" autocorrect="off">
- <div class="fl">每次刷新生成几篇</div><input class="fi" id="apN" type="number" min="1" max="10" placeholder="4">
- <div id="apMsg" style="font-size:12px;color:#888;margin-top:10px;min-height:16px"></div>
- <div class="btns"><button id="apTest">测试连接</button><button class="red" id="apSave">保存</button></div>
- <div class="btns" style="margin-top:10px"><button id="apClose">关闭</button><button id="apClear" style="color:#ff2442">清空刷新出的笔记</button></div>
-</div></div>
+
 <div id="toast"></div>
+<script src="kbr-ai.js?v=11"></script>
 <script>
 var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
 function ld(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -445,23 +436,13 @@ $('#edSave').onclick=function(){me.n=($('#edName').value.trim()||me.n).slice(0,1
 $$('.sheet').forEach(function(x){x.addEventListener('click',function(e){if(e.target===x)x.classList.remove('on')})});
 
 /* ---------- API ---------- */
-var API=ld('kbr_xhs_api',{url:'',key:'',model:'',n:4});
-function apiOn(){return !!(API.url&&API.key&&API.model)}
-$('#apiBtn').onclick=function(){$('#apUrl').value=API.url;$('#apKey').value=API.key;$('#apModel').value=API.model;$('#apN').value=API.n||4;$('#apMsg').textContent=apiOn()?'已配置 ✓':'未配置，刷新用内置内容';$('#apiSheet').classList.add('on')};
-function readApi(){return{url:$('#apUrl').value.trim().replace(/\/+$/,'').replace(/\/chat\/completions$/,''),key:$('#apKey').value.trim(),model:$('#apModel').value.trim(),n:Math.max(1,Math.min(10,+$('#apN').value||4))}}
-$('#apSave').onclick=function(){API=readApi();sv('kbr_xhs_api',API);$('#apiSheet').classList.remove('on');toast(apiOn()?'API 已保存':'已保存（没填完整，会用内置内容）')};
-$('#apClose').onclick=function(){$('#apiSheet').classList.remove('on')};
-$('#apClear').onclick=function(){if(!confirm('清空所有刷新出来的笔记？'))return;gen=[];sv('kbr_xhs_gen',gen);toast('已清空');renderHome()};
-$('#apTest').onclick=function(){var A=readApi();$('#apMsg').textContent='测试中…';chat(A,[{role:'user',content:'只回复：连接成功'}],30).then(function(t){$('#apMsg').textContent='✓ '+t.slice(0,40)}).catch(function(e){$('#apMsg').textContent='✗ '+e.message})};
-function chat(A,msgs,max){
- var ctl=new AbortController();var tm=setTimeout(function(){ctl.abort()},60000);
- return fetch(A.url+'/chat/completions',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','Authorization':'Bearer '+A.key},body:JSON.stringify({model:A.model,messages:msgs,max_tokens:max||1500,temperature:1})})
- .then(function(r){clearTimeout(tm);return r.text().then(function(t){if(!r.ok)throw new Error('HTTP '+r.status+' '+t.slice(0,80));var j=JSON.parse(t);return (j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content||'').trim()})})
- .catch(function(e){clearTimeout(tm);if(e.name==='AbortError')throw new Error('超时');if(e.message==='Failed to fetch'||e.message==='Load failed')throw new Error('连不上（地址不对或接口不允许网页调用）');throw e});
-}
+function apiOn(){return KBR.hasChat()&&KBR.app('xhs').ai!==false}
+$('#apiBtn').onclick=function(){KBR.open('settings.html')};
+function chat(A,msgs,max){return KBR.chat(msgs,max)}
+var API={};
 function persona(a){var u=CH[a]||{};var p=pool.filter(function(c){return c&&c.n===a})[0];return a+'：'+((p&&p.d)||u.bio||'')+(p&&p.t?'（标签：'+p.t.join('、')+'）':'')}
 function aiLine(a,ask,fallback,cb){
- if(!apiOn()||!CH[a]){cb(fallback);return}
+ if(!KBR.hasChat()||KBR.app('xhs').cm===false||!CH[a]){cb(fallback);return}
  chat(API,[{role:'system',content:'你在一个模拟小红书的App里扮演角色。你的人设——'+persona(a)+'\n只输出这一句话本身，口语化，30字以内，不要引号、不要解释。'},{role:'user',content:ask}],120)
  .then(function(t){t=t.replace(/^["“”「」]+|["“”「」]+$/g,'').split('\n')[0].trim();cb(t||fallback)}).catch(function(){cb(fallback)});
 }
@@ -476,14 +457,15 @@ function refresh(){
  if(busy)return;busy=true;$('#ptr').style.height='40px';$('#ptr').innerHTML='<span class="spin">↻</span> '+(apiOn()?'AI 正在写新笔记…':'刷新中…');
  var done=function(list,msg){busy=false;$('#ptr').style.height='0';if(list&&list.length){gen=list.concat(gen).slice(0,80);sv('kbr_xhs_gen',gen);htab='dis';cat='推荐';$$('#htabs b').forEach(function(x){x.classList.toggle('on',x.dataset.t==='dis')});renderHome();$('#hbody').scrollTop=0}toast(msg)};
  if(!apiOn()){setTimeout(function(){done(localGen(4),'刷新了 4 篇新笔记')},700);return}
- var who=ROLES.concat(PASS.map(function(p){return p.n}));var n=API.n||4;
+ var who=ROLES.concat(PASS.map(function(p){return p.n}));var n=KBR.app('xhs').n||4;
  var sys='你是一个模拟小红书App的内容生成器。根据下面这些用户的人设，写 '+n+' 篇他们会发的小红书笔记，风格要像真的小红书（标题抓人、口语化、可以带emoji、分段）。\n用户列表：\n'+who.map(persona).join('\n')+'\n\n只输出一个JSON数组，不要任何别的文字。每项格式：{"a":"作者名(必须是上面列表里的名字)","title":"标题(20字内)","body":"正文(50-150字，用\\n换行)","tags":["话题1","话题2"],"cover":"封面大字(10字内，可用\\n换行)","cat":"穿搭/美食/情感/治愈/学习/旅行/绘画/日常 之一"}';
  chat(API,[{role:'system',content:sys},{role:'user',content:'写'+n+'篇，作者尽量不重复，现在是'+new Date().toLocaleString('zh-CN')}],2500).then(function(t){
   var m=t.match(/\[[\s\S]*\]/);if(!m)throw new Error('AI 返回格式不对');var arr=JSON.parse(m[0]);
   var out=arr.filter(function(x){return x&&x.title}).map(function(x,i){var a=CH[x.a]?x.a:rnd(ROLES);return mk(a,x.title,x.body||'',x.tags||[],x.cover,x.cat,i,true)});
-  if(!out.length)throw new Error('AI 没写出笔记');done(out,'AI 刷新了 '+out.length+' 篇新笔记 ✨');
+  if(!out.length)throw new Error('AI 没写出笔记');done(out,'AI 刷新了 '+out.length+' 篇新笔记 ✨');paint(out);
  }).catch(function(e){done(localGen(3),'API 出错：'+e.message+'，先用内置内容')});
 }
+function paint(list){var A=KBR.app('xhs');if(!A.img||!KBR.hasImg())return;var i=0;(function nx(){if(i>=list.length)return;var n=list[i++];KBR.image('小红书风格配图，竖版，清新ins风，高级感，无文字。内容：'+n.title+'。'+String(n.body).slice(0,60)).then(function(src){n.imgs=[src];n.ar='3/4';if(!sv('kbr_xhs_gen',gen)){delete n.imgs;return}if(cur==='home')renderHome();nx()}).catch(function(e){toast('配图失败：'+e.message)})})()}
 function mk(a,title,body,tags,cover,cat,i,ai){return{id:'g'+Date.now()+'_'+i+Math.floor(Math.random()*1000),a:a,title:String(title).slice(0,30),body:String(body),tags:(Array.isArray(tags)?tags:[]).slice(0,5).map(String),cover:cover?String(cover):'',cat:cat||'日常',pc:Math.floor(Math.random()*PAL.length),ar:rnd(['3/4','4/5','1/1']),lk:Math.floor(Math.random()*3000)+20,st:Math.floor(Math.random()*800),t:Date.now()-i*60e3,ai:!!ai}}
 function localGen(k){var who=Object.keys(CH),out=[],ts=LOC.t.slice().sort(function(){return Math.random()-.5});for(var i=0;i<k;i++){var x=ts[i];out.push(mk(rnd(who),x[0],x[1],x[2],Math.random()<.5?rnd(LOC.cv):'',x[3],i,false))}return out}
 $('#refBtn').onclick=refresh;

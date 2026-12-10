@@ -186,6 +186,8 @@ input[type=file]{display:none}
   <section class="sec" id="make">
     <div class="card">
       <h3>新的人设<span class="serif">create a capsule</span></h3>
+      <div class="acts" style="margin:0 0 12px"><button class="btn" id="aiMake" style="width:100%">✨ AI 帮我生成一个人设</button></div>
+      <input id="aiHint" placeholder="想要什么样的？比如：清冷学长、会弹琴（可不填）" style="width:100%;margin-bottom:12px;padding:10px 12px;border-radius:12px;border:1px solid #f1dce2;background:#fff;font:inherit;font-size:14px;outline:0">
       <div class="up"><div class="pv" id="pv">人设图</div><div><small>JPG / PNG 都可以<br>会自动压缩，存在这台手机里</small><label class="chip" for="img">＋ 选一张图</label><input type="file" id="img" accept="image/*"></div></div>
       <div class="fs">
         <div class="f"><label>角色名</label><input id="nm" placeholder="例如：林栀"></div>
@@ -214,6 +216,7 @@ input[type=file]{display:none}
 <div class="conf" id="conf"></div>
 <div class="toast" id="toast"></div>
 
+<script src="kbr-ai.js?v=11"></script>
 <script>
 var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
 var K={pool:'kbr_gacha_pool',alb:'kbr_gacha_album',mode:'kbr_gacha_mode',no:'kbr_gacha_no'};
@@ -292,6 +295,17 @@ function show(c){var ssr=c.r==='SSR',ov=$('#ov');
 var img='',rar='R';
 $$('#rar b').forEach(function(b){b.onclick=function(){$$('#rar b').forEach(function(x){x.classList.remove('on')});b.classList.add('on');rar=b.dataset.r}});
 $('#img').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var m=600,s=Math.min(1,m/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*s;cv.height=im.height*s;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);img=cv.toDataURL('image/jpeg',.82);$('#pv').style.backgroundImage='url('+img+')';$('#pv').textContent=''};im.src=r.result};r.readAsDataURL(f);this.value=''};
+$('#aiMake').onclick=function(){
+ var A=KBR.app('gacha');if(A.ai===false)return toast('设置里关掉了 AI 生成人设');if(!KBR.hasChat())return toast('先去「设置」填文字 API');
+ var b=this;b.disabled=true;b.textContent='✨ 正在想…';var h=$('#aiHint').value.trim();
+ var have=pool.map(function(c){return c.n}).join('、');
+ KBR.json([{role:'system',content:'你是乙女/恋爱向角色设计师。设计1个原创角色卡，只输出JSON：{"n":"名字(2-3字)","t":["标签1","标签2","标签3"],"r":"N|R|SR|SSR","d":"人设简介，60-120字，写性格、背景、口头禅和一个让人心动的小细节，可换行","look":"外貌描述，用于画图，英文"}。不要和这些名字重复：'+have},{role:'user',content:h||'随机设计一个有记忆点的角色'}],800).then(function(c){
+  $('#nm').value=c.n||'';$('#tg').value=(c.t||[]).join(' ');$('#ds').value=c.d||'';
+  var r=['N','R','SR','SSR'].indexOf(c.r)>=0?c.r:'R';$$('#rar b').forEach(function(x){x.classList.toggle('on',x.dataset.r===r)});rar=r;
+  toast('人设写好了，看看喜不喜欢');
+  if(A.img&&KBR.hasImg()){b.textContent='✨ 正在画人设图…';return KBR.image('anime style character portrait, soft pastel, dreamy, high quality, upper body, '+(c.look||'')+', '+(c.t||[]).join(' ')).then(function(src){img=src;$('#pv').style.backgroundImage='url('+img+')';$('#pv').textContent=''}).catch(function(e){toast('画图失败：'+e.message)})}
+ }).catch(function(e){toast('AI 出错：'+e.message)}).then(function(){b.disabled=false;b.textContent='✨ AI 帮我生成一个人设'});
+};
 $('#add').onclick=function(){
  var n=$('#nm').value.trim();if(!n)return toast('先写角色名');
  var c={id:'c'+Date.now().toString(36),n:n,a:$('#au').value.trim(),t:$('#tg').value.trim().split(/\s+/).filter(Boolean).slice(0,5),r:rar,d:$('#ds').value.trim(),i:img};

@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>设置</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{height:100%;background:#f2f2f7;font-family:-apple-system,"PingFang SC",sans-serif;color:#000}
+input,select,button{font:inherit;border:0;outline:0;background:none;color:inherit}
+input{-webkit-user-select:text;user-select:text}
+#wrap{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 6px) 0 calc(env(safe-area-inset-bottom) + 40px)}
+.nav{display:flex;align-items:center;height:44px;padding:0 10px}
+.nav button{color:#007aff;font-size:17px;padding:6px}
+h1{font-size:34px;font-weight:700;padding:2px 18px 10px;letter-spacing:.3px}
+.gh{font-size:13px;color:#6d6d72;text-transform:uppercase;padding:18px 32px 7px}
+.gf{font-size:12.5px;color:#6d6d72;padding:7px 32px 0;line-height:1.5}
+.g{background:#fff;border-radius:11px;margin:0 16px;overflow:hidden}
+.r{display:flex;align-items:center;min-height:46px;padding:0 16px;position:relative;gap:10px}
+.r+.r:before{content:"";position:absolute;top:0;left:56px;right:0;height:.5px;background:#c6c6c8}
+.r.ni+.r:before,.r+.r.ni:before{left:16px}
+.ic{width:29px;height:29px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;flex:none}
+.r .l{flex:1;font-size:17px;white-space:nowrap}
+.r input[type=text],.r input[type=password],.r input[type=number],.r select{flex:1.6;text-align:right;font-size:16px;color:#8a8a8e;min-width:0;padding:12px 0}
+.r input::placeholder{color:#c4c4c7}
+.r .v{color:#8a8a8e;font-size:16px}
+.r .ar{color:#c4c4c7;font-size:18px}
+.sw{position:relative;width:51px;height:31px;flex:none}
+.sw input{opacity:0;position:absolute;inset:0;z-index:2;width:100%;height:100%}
+.sw i{position:absolute;inset:0;border-radius:16px;background:#e9e9ea;transition:.2s}
+.sw i:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0003;transition:.2s}
+.sw input:checked+i{background:#34c759}.sw input:checked+i:after{left:22px}
+.btn{color:#007aff;font-size:17px;width:100%;text-align:left}
+.btn.red{color:#ff3b30}
+.res{font-size:13px;color:#8a8a8e;padding:0 16px 12px;line-height:1.5;word-break:break-all;display:none}
+.res img{width:100%;border-radius:10px;margin-top:6px;display:block}
+.seg{display:flex;background:#eeeef0;border-radius:9px;padding:2px;flex:none}
+.seg b{font-weight:500;font-size:13px;padding:5px 12px;border-radius:7px;color:#333}
+.seg b.on{background:#fff;box-shadow:0 1px 3px #0002}
+.hide{display:none!important}
+#toast{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);background:#000c;color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.pre{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 12px}
+.pre b{font-weight:500;font-size:12.5px;padding:5px 10px;border-radius:14px;background:#eef3ff;color:#007aff}
+</style></head><body>
+<div id="wrap">
+ <div class="nav"><button id="desk" style="visibility:hidden">‹ 桌面</button></div>
+ <h1>设置</h1>
+
+ <div class="g"><div class="r"><div class="ic" style="background:#ff8fa3">✿</div><div class="l">空白日</div><span class="v">所有 AI 都在这里配置</span></div></div>
+
+ <!-- 文字 -->
+ <div class="gh">文字模型 API</div>
+ <div class="pre" id="preC" style="padding:0 16px 8px"><b data-u="https://api.deepseek.com/v1" data-m="deepseek-chat">DeepSeek</b><b data-u="https://api.siliconflow.cn/v1" data-m="Qwen/Qwen2.5-7B-Instruct">硅基流动</b><b data-u="https://api.openai.com/v1" data-m="gpt-4o-mini">OpenAI</b><b data-u="https://dashscope.aliyuncs.com/compatible-mode/v1" data-m="qwen-plus">通义千问</b></div>
+ <div class="g">
+  <div class="r ni"><span class="l">地址</span><input type="text" id="cUrl" placeholder="https://.../v1" autocapitalize="off" autocorrect="off"></div>
+  <div class="r ni"><span class="l">Key</span><input type="password" id="cKey" placeholder="sk-..." autocapitalize="off" autocorrect="off"></div>
+  <div class="r ni"><span class="l">模型</span><input type="text" id="cModel" placeholder="deepseek-chat" autocapitalize="off" autocorrect="off"></div>
+  <div class="r ni"><button class="btn" id="cTest">测试文字 API</button></div>
+  <div class="res" id="cRes"></div>
+ </div>
+ <div class="gf">OpenAI 兼容接口都能用（DeepSeek、硅基流动、通义、各种中转）。用来写小红书笔记、评论回复、短剧剧本、抽卡人设。</div>
+
+ <!-- 生图 -->
+ <div class="gh">生图 API</div>
+ <div class="g">
+  <div class="r ni"><span class="l">和文字 API 用同一个地址和 Key</span><label class="sw"><input type="checkbox" id="iSame"><i></i></label></div>
+  <div class="r ni iSep"><span class="l">地址</span><input type="text" id="iUrl" placeholder="https://.../v1" autocapitalize="off" autocorrect="off"></div>
+  <div class="r ni iSep"><span class="l">Key</span><input type="password" id="iKey" placeholder="sk-..." autocapitalize="off" autocorrect="off"></div>
+  <div class="r ni"><span class="l">模型</span><input type="text" id="iModel" placeholder="Kwai-Kolors/Kolors / dall-e-3" autocapitalize="off" autocorrect="off"></div>
+  <div class="r ni"><span class="l">尺寸</span><select id="iSize"><option value="1024x1024">1024×1024 方图</option><option value="768x1024">768×1024 竖图</option><option value="1024x1792">1024×1792 长竖图</option><option value="">不填（用接口默认）</option></select></div>
+  <div class="r ni"><button class="btn" id="iTest">测试生图（画一只小兔子）</button></div>
+  <div class="res" id="iRes"></div>
+ </div>
+ <div class="gf">走 /images/generations 接口。硅基流动可用 Kwai-Kolors/Kolors，OpenAI 用 dall-e-3 或 gpt-image-1。用来画小红书封面、短剧海报、抽卡人设图。</div>
+
+ <!-- 语音 -->
+ <div class="gh">语音 API</div>
+ <div class="g">
+  <div class="r ni"><span class="l">朗读方式</span><div class="seg" id="tMode"><b data-m="sys">系统语音</b><b data-m="api">语音 API</b></div></div>
+  <div class="tApi r ni"><span class="l">和文字 API 用同一个地址和 Key</span><label class="sw"><input type="checkbox" id="tSame"><i></i></label></div>
+  <div class="tApi tSep r ni"><span class="l">地址</span><input type="text" id="tUrl" placeholder="https://.../v1" autocapitalize="off" autocorrect="off"></div>
+  <div class="tApi tSep r ni"><span class="l">Key</span><input type="password" id="tKey" placeholder="sk-..." autocapitalize="off" autocorrect="off"></div>
+  <div class="tApi r ni"><span class="l">模型</span><input type="text" id="tModel" placeholder="tts-1" autocapitalize="off" autocorrect="off"></div>
+  <div class="tApi r ni"><span class="l">旁白音色</span><input type="text" id="tVoice" placeholder="alloy" autocapitalize="off" autocorrect="off"></div>
+  <div class="tApi r ni"><span class="l">女声音色</span><input type="text" id="tVoiceF" placeholder="nova" autocapitalize="off" autocorrect="off"></div>
+  <div class="tApi r ni"><span class="l">男声音色</span><input type="text" id="tVoiceM" placeholder="onyx" autocapitalize="off" autocorrect="off"></div>
+  <div class="r ni"><span class="l">语速</span><select id="tRate"><option value="0.8">慢</option><option value="1">正常</option><option value="1.2">快</option></select></div>
+  <div class="r ni"><button class="btn" id="tTest">测试朗读</button></div>
+  <div class="res" id="tRes"></div>
+ </div>
+ <div class="gf">系统语音免费、不用填；语音 API 走 /audio/speech（OpenAI 兼容）。硅基流动的音色写法像 FunAudioLLM/CosyVoice2-0.5B:anna。用来给短剧配音。</div>
+
+ <!-- 各软件 -->
+ <div class="gh">各软件的刷新调用</div>
+ <div class="g">
+  <div class="r"><div class="ic" style="background:#ff2442">书</div><span class="l">小红书 · 刷新用 AI 写笔记</span><label class="sw"><input type="checkbox" data-k="xhs.ai"><i></i></label></div>
+  <div class="r"><div class="ic" style="background:#ff2442">数</div><span class="l">每次刷新几篇</span><input type="number" min="1" max="10" data-k="xhs.n" style="flex:.5"></div>
+  <div class="r"><div class="ic" style="background:#ff2442">评</div><span class="l">角色评论 / 回复用 AI</span><label class="sw"><input type="checkbox" data-k="xhs.cm"><i></i></label></div>
+  <div class="r"><div class="ic" style="background:#ff2442">图</div><span class="l">新笔记 AI 配图</span><label class="sw"><input type="checkbox" data-k="xhs.img"><i></i></label></div>
+ </div>
+ <div class="g" style="margin-top:14px">
+  <div class="r"><div class="ic" style="background:#f08bb0">剧</div><span class="l">短剧 · 换一批用 AI 写剧本</span><label class="sw"><input type="checkbox" data-k="drama.ai"><i></i></label></div>
+  <div class="r"><div class="ic" style="background:#f08bb0">数</div><span class="l">每次几部</span><input type="number" min="1" max="4" data-k="drama.n" style="flex:.5"></div>
+  <div class="r"><div class="ic" style="background:#f08bb0">图</div><span class="l">新短剧 AI 画海报</span><label class="sw"><input type="checkbox" data-k="drama.img"><i></i></label></div>
+  <div class="r"><div class="ic" style="background:#f08bb0">声</div><span class="l">短剧台词语音朗读</span><label class="sw"><input type="checkbox" data-k="drama.tts"><i></i></label></div>
+ </div>
+ <div class="g" style="margin-top:14px">
+  <div class="r"><div class="ic" style="background:#c9a0dc">卡</div><span class="l">抽卡机 · AI 生成人设</span><label class="sw"><input type="checkbox" data-k="gacha.ai"><i></i></label></div>
+  <div class="r"><div class="ic" style="background:#c9a0dc">图</div><span class="l">人设图也用 AI 画</span><label class="sw"><input type="checkbox" data-k="gacha.img"><i></i></label></div>
+ </div>
+ <div class="gf">开关打开但 API 没填或出错时，会自动用内置内容，不会卡住。</div>
+
+ <!-- 数据 -->
+ <div class="gh">数据</div>
+ <div class="g">
+  <div class="r ni"><button class="btn" id="exp">导出全部设置（复制到剪贴板）</button></div>
+  <div class="r ni"><button class="btn" id="imp">导入设置</button></div>
+  <div class="r ni"><button class="btn red" id="clrGen">清空 AI 刷新出来的笔记和短剧</button></div>
+  <div class="r ni"><button class="btn red" id="clrKey">清除所有 API Key</button></div>
+ </div>
+ <div class="gf">Key 只存在这台手机的空白日里，不会上传到任何地方。</div>
+</div>
+<div id="toast"></div>
+<script src="kbr-ai.js?v=11"></script>
+<script>
+var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
+function toast(t){var e=$('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(function(){e.style.opacity=0},1700)}
+if(window.top!==window){$('#desk').style.visibility='visible';$('#desk').onclick=function(){parent.postMessage('closeApp','*')}}
+var C=KBR.cfg();
+var F={cUrl:'chat.url',cKey:'chat.key',cModel:'chat.model',iUrl:'img.url',iKey:'img.key',iModel:'img.model',iSize:'img.size',tUrl:'tts.url',tKey:'tts.key',tModel:'tts.model',tVoice:'tts.voice',tVoiceF:'tts.voiceF',tVoiceM:'tts.voiceM',tRate:'tts.rate',iSame:'img.same',tSame:'tts.same'};
+function get(p){var a=p.split('.');return C[a[0]][a[1]]}
+function set(p,v){var a=p.split('.');C[a[0]][a[1]]=v}
+function fill(){
+ for(var id in F){var el=$('#'+id),v=get(F[id]);if(el.type==='checkbox')el.checked=!!v;else el.value=v==null?'':v}
+ $$('[data-k]').forEach(function(el){var a=el.dataset.k.split('.'),v=C.apps[a[0]][a[1]];if(el.type==='checkbox')el.checked=!!v;else el.value=v});
+ vis();
+}
+function vis(){
+ $$('.iSep').forEach(function(x){x.classList.toggle('hide',C.img.same)});
+ $$('#tMode b').forEach(function(b){b.classList.toggle('on',b.dataset.m===C.tts.mode)});
+ $$('.tApi').forEach(function(x){x.classList.toggle('hide',C.tts.mode!=='api')});
+ $$('.tSep').forEach(function(x){x.classList.toggle('hide',C.tts.mode!=='api'||C.tts.same)});
+}
+function save(){KBR.save(C)}
+for(var id in F)(function(id){var el=$('#'+id);el.addEventListener(el.type==='checkbox'||el.tagName==='SELECT'?'change':'input',function(){var v=el.type==='checkbox'?el.checked:el.value.trim();if(id==='tRate')v=+v;set(F[id],v);save();vis()})})(id);
+$$('[data-k]').forEach(function(el){el.addEventListener(el.type==='checkbox'?'change':'input',function(){var a=el.dataset.k.split('.');C.apps[a[0]][a[1]]=el.type==='checkbox'?el.checked:Math.max(1,+el.value||1);save()})});
+$('#tMode').onclick=function(e){var b=e.target.closest('b');if(!b)return;C.tts.mode=b.dataset.m;save();vis()};
+$('#preC').onclick=function(e){var b=e.target.closest('b');if(!b)return;C.chat.url=b.dataset.u;if(!C.chat.model||confirm('模型也换成 '+b.dataset.m+' 吗？'))C.chat.model=b.dataset.m;save();fill();toast('已填好地址，再填 Key 就行')};
+function res(id,html){var e=$('#'+id);e.style.display='block';e.innerHTML=html}
+$('#cTest').onclick=function(){res('cRes','测试中…');KBR.chat([{role:'user',content:'用一句话可爱地打个招呼'}],60,C).then(function(t){res('cRes','✓ '+t.replace(/</g,'&lt;'))}).catch(function(e){res('cRes','✗ '+e.message)})};
+$('#iTest').onclick=function(){res('iRes','正在画…（可能要半分钟）');KBR.image('a cute white bunny, soft pastel pink background, kawaii illustration',C).then(function(s){res('iRes','✓ 成功<img src="'+s+'">')}).catch(function(e){res('iRes','✗ '+e.message)})};
+$('#tTest').onclick=function(){res('tRes','朗读中…');KBR.speak('你好呀，欢迎来到空白日。今天也要开心哦。',{female:true},C).then(function(){res('tRes','✓ 朗读完成')}).catch(function(e){res('tRes','✗ '+e.message)})};
+$('#exp').onclick=function(){var t=JSON.stringify(C);if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast('已复制，可以存到备忘录')},function(){prompt('复制下面这段',t)});else prompt('复制下面这段',t)};
+$('#imp').onclick=function(){var t=prompt('粘贴导出的设置');if(!t)return;try{var o=JSON.parse(t);KBR.save(o);C=KBR.cfg();fill();toast('导入成功')}catch(e){toast('格式不对')}};
+$('#clrGen').onclick=function(){if(!confirm('清空 AI 和刷新生成的小红书笔记、短剧？'))return;localStorage.removeItem('kbr_xhs_gen');localStorage.removeItem('kbr_drama_gen');toast('已清空')};
+$('#clrKey').onclick=function(){if(!confirm('清除所有 API Key？'))return;C.chat.key=C.img.key=C.tts.key='';save();fill();toast('已清除')};
+fill();
+</script>
+</body></html>
