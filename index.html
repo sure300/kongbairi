@@ -66,7 +66,7 @@ background:#ffffff55;-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-f
  <a class="a" style="left:calc(var(--u)*507);top:calc(var(--u)*1142)"><img src="weibo.png"><span>微博</span></a>
  <a class="a" style="left:calc(var(--u)*725);top:calc(var(--u)*1142)"><img src="days.png"><span>Days Matter</span></a>
  <a class="a" style="left:calc(var(--u)*70);top:calc(var(--u)*1380)"><img src="douyin.png"><span>抖音</span></a>
- <a class="a" style="left:calc(var(--u)*288);top:calc(var(--u)*1380)"><img src="wechat.png"><span>微信</span></a>
+ <a class="a" id="wxApp" style="left:calc(var(--u)*288);top:calc(var(--u)*1380)"><img src="wechat.png"><span>微信</span></a>
  <a class="a" id="xhsApp" style="left:calc(var(--u)*507);top:calc(var(--u)*1380)"><img src="xhs.png"><span>小红书</span></a>
  <a class="a" style="left:calc(var(--u)*725);top:calc(var(--u)*1380)"><img src="chatbox.png"><span>Chatbox</span></a>
 </div>
@@ -103,7 +103,7 @@ background:#ffffff55;-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-f
  <a class="a" style="left:calc(var(--u)*677)"><div class="cal"><b id="wk"></b><i id="dn"></i></div></a>
 </div>
 <script>
-const VER='11';
+const VER='12';
 async function chk(){try{const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});const x=await r.text();const m=x.match(/const VER='(\d+)'/);if(m&&m[1]!==VER)location.replace(location.pathname+'?v='+m[1]);}catch(e){}}
 function fit(){if(navigator.standalone||matchMedia('(display-mode:standalone)').matches){const H=Math.max(screen.height,innerHeight)+'px';document.documentElement.style.height=H;document.body.style.height=H;}}
 fit();addEventListener('resize',fit);addEventListener('orientationchange',fit);
@@ -118,7 +118,8 @@ document.getElementById('hb').onclick=closeApp;
 let y0=null;document.getElementById('hb').addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
 document.getElementById('hb').addEventListener('touchend',e=>{if(y0!==null&&y0-e.changedTouches[0].clientY>20)closeApp();y0=null});
 addEventListener('message',e=>{if(e.data==='closeApp')closeApp();else if(typeof e.data==='string'&&e.data.indexOf('openApp:')===0){appf.src='';openApp(e.data.slice(8))}});
-document.getElementById('setApp').onclick=()=>openApp('settings.html');document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
+document.getElementById('setApp').onclick=()=>openApp('settings.html');
+document.getElementById('wxApp').onclick=()=>openApp('wechat.html');document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
 
 const s=document.getElementById('s'),d=[...document.querySelectorAll('#dots i')];
 s.addEventListener('scroll',()=>{const k=Math.round(s.scrollLeft/innerWidth);d.forEach((e,i)=>e.classList.toggle('on',i==k))});

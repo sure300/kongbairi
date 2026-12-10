@@ -14,7 +14,7 @@ input,textarea{font:inherit;border:0;outline:0;background:none;color:inherit;-we
 .top .tabs b.on{color:#222;font-weight:700}
 .top .tabs b.on:after{content:"";position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);width:20px;height:2.5px;border-radius:2px;background:#ff2442}
 .ic{width:26px;height:26px;display:flex;align-items:center;justify-content:center;flex:none}
-.body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+.body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 .wf{display:flex;gap:6px;padding:6px}
 .col{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
 .card{background:#fff;border-radius:8px;overflow:hidden}
@@ -40,11 +40,12 @@ input,textarea{font:inherit;border:0;outline:0;background:none;color:inherit;-we
 #det .top{border-bottom:.5px solid #f0f0f0}
 .fol{border:1px solid #ff2442;color:#ff2442;border-radius:15px;padding:4px 14px;font-size:13px;font-weight:600}
 .fol.on{border-color:#ddd;color:#999}
-.dimg{width:100%;display:block;max-height:75vh;object-fit:cover}
+.dimg{width:100%;display:block;max-height:62vh;object-fit:cover}
 .dtc{width:100%;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;padding:30px;text-align:center;font-size:26px;font-weight:800;line-height:1.5}
 .dtx{padding:14px 16px}
 .dtx h2{font-size:17px;margin-bottom:8px;line-height:1.4}
-.dtx p{font-size:15px;line-height:1.75;white-space:pre-wrap;color:#333}
+.dtx p{font-size:15px;line-height:1.75;white-space:pre-wrap;word-break:break-word;color:#333}
+.cm .c{word-break:break-word;white-space:pre-wrap}
 .tag{color:#13386c;margin-right:6px}
 .dt{font-size:12px;color:#aaa;margin-top:10px}
 .cms{padding:4px 16px 20px;border-top:8px solid #f6f5f5}
@@ -55,9 +56,9 @@ input,textarea{font:inherit;border:0;outline:0;background:none;color:inherit;-we
 .cm .n em{font-style:normal;font-size:10px;background:#ffe9ec;color:#ff2442;border-radius:3px;padding:0 4px;margin-left:4px}
 .cm .c{font-size:14.5px;margin-top:3px;line-height:1.5}
 .cm .re{margin-top:8px;padding-left:10px;border-left:2px solid #f2f2f2}
-.bar{flex:none;display:flex;align-items:center;gap:14px;padding:8px 14px calc(env(safe-area-inset-bottom) + 8px);border-top:.5px solid #eee;background:#fff}
-.bar input{flex:1;background:#f4f4f4;border-radius:18px;padding:8px 14px;font-size:14px}
-.bar button{display:flex;align-items:center;gap:3px;font-size:13px;color:#333}
+.bar{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px max(14px,calc(env(safe-area-inset-bottom) + 8px));width:100%;border-top:.5px solid #eee;background:#fff}
+.bar input{flex:1;min-width:0;width:0;background:#f4f4f4;border-radius:18px;padding:8px 14px;font-size:14px}
+.bar button{flex:none;white-space:nowrap;display:flex;align-items:center;gap:3px;font-size:13px;color:#333}
 .bar button.on svg{fill:#ff2442;stroke:#ff2442}
 .bar button.st.on svg{fill:#fdbd2e;stroke:#fdbd2e}
 /* 发布 */
@@ -168,7 +169,7 @@ textarea.fi{min-height:70px;resize:none;line-height:1.5}
   <div id="dnm" style="flex:1;font-size:15px;font-weight:500"></div>
   <button class="fol" id="dfol">关注</button>
  </div>
- <div class="body" id="dbody" style="padding-bottom:0"></div>
+ <div class="body" id="dbody" style="padding-bottom:24px"></div>
  <div class="bar">
   <input id="cin" placeholder="说点什么..." enterkeyhint="send">
   <button id="blk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.8"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg><span></span></button>
@@ -221,7 +222,7 @@ textarea.fi{min-height:70px;resize:none;line-height:1.5}
 </div></div>
 
 <div id="toast"></div>
-<script src="kbr-ai.js?v=11"></script>
+<script src="kbr-ai.js?v=12"></script>
 <script>
 var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
 function ld(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -443,8 +444,8 @@ var API={};
 function persona(a){var u=CH[a]||{};var p=pool.filter(function(c){return c&&c.n===a})[0];return a+'：'+((p&&p.d)||u.bio||'')+(p&&p.t?'（标签：'+p.t.join('、')+'）':'')}
 function aiLine(a,ask,fallback,cb){
  if(!KBR.hasChat()||KBR.app('xhs').cm===false||!CH[a]){cb(fallback);return}
- chat(API,[{role:'system',content:'你在一个模拟小红书的App里扮演角色。你的人设——'+persona(a)+'\n只输出这一句话本身，口语化，30字以内，不要引号、不要解释。'},{role:'user',content:ask}],120)
- .then(function(t){t=t.replace(/^["“”「」]+|["“”「」]+$/g,'').split('\n')[0].trim();cb(t||fallback)}).catch(function(){cb(fallback)});
+ chat(API,[{role:'system',content:'你在一个模拟小红书的App里扮演角色。你的人设——'+persona(a)+'\n只输出这条评论本身，口语化，一到两句话、60字以内，必须是完整的句子，不要引号、不要名字前缀、不要解释。'},{role:'user',content:ask}],600)
+ .then(function(t){t=t.replace(/<think>[\s\S]*?<\/think>/g,'').replace(/^\s*[^：:\n]{1,8}[：:]\s*/,'').split('\n').map(function(x){return x.trim()}).filter(Boolean).join(' ').replace(/^["“”「」]+|["“”「」]+$/g,'').trim();cb(t||fallback)}).catch(function(){cb(fallback)});
 }
 
 /* ---------- 刷新 ---------- */
