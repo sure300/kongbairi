@@ -92,6 +92,18 @@ input,textarea{font:inherit;border:0;outline:0;background:none;color:inherit;-we
 .msg .th{width:46px;height:46px;border-radius:4px;flex:none;background-size:cover;background-position:center;font-size:9px;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center;font-weight:700}
 .mtop{display:flex;justify-content:space-around;background:#fff;padding:18px 0 14px;margin-bottom:8px;font-size:13px;text-align:center}
 .mtop div i{display:flex;width:46px;height:46px;border-radius:14px;margin:0 auto 6px;align-items:center;justify-content:center;font-style:normal;font-size:22px}
+.sheet{position:absolute;inset:0;z-index:20;background:#0005;display:none;align-items:flex-end}
+.sheet.on{display:flex}
+.sheet .pn{width:100%;max-height:92%;overflow-y:auto;background:#fff;border-radius:16px 16px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom) + 18px)}
+.sheet h3{font-size:17px;text-align:center;margin-bottom:14px}
+.fl{font-size:13px;color:#888;margin:12px 0 6px}
+.fi{width:100%;background:#f5f5f5;border-radius:10px;padding:10px 12px;font-size:16px}
+textarea.fi{min-height:70px;resize:none;line-height:1.5}
+.btns{display:flex;gap:10px;margin-top:18px}.btns button{flex:1;padding:11px 0;border-radius:22px;font-size:15px;font-weight:600;background:#f2f2f2}
+.btns .red{background:#ff2442;color:#fff}
+.ptr{height:0;overflow:hidden;text-align:center;font-size:12px;color:#999;transition:height .2s;line-height:40px}
+.spin{display:inline-block;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.aitag{font-size:10px;color:#fff;background:#b59be0;border-radius:3px;padding:0 4px;margin-left:4px}
 #toast{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);background:#000b;color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99}
 #sbox{flex:1;background:#f4f4f4;border-radius:18px;padding:7px 14px;font-size:14px}
 .prof{background:#fff;padding:20px 16px;display:flex;gap:14px;align-items:center}
@@ -103,9 +115,11 @@ input,textarea{font:inherit;border:0;outline:0;background:none;color:inherit;-we
  <div class="top">
   <button class="ic" id="backDesk" style="visibility:hidden"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="tabs" id="htabs"><b data-t="fol">关注</b><b data-t="dis" class="on">发现</b><b data-t="near">附近</b></div>
+  <button class="ic" id="refBtn"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
   <button class="ic" id="goSearch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg></button>
  </div>
  <div class="body" id="hbody">
+  <div class="ptr" id="ptr">下拉刷新</div>
   <div class="chips" id="chips"></div>
   <div id="feed"></div>
  </div>
@@ -130,7 +144,7 @@ input,textarea{font:inherit;border:0;outline:0;background:none;color:inherit;-we
   <div class="me">
    <div class="row"><div id="meav" style="border:2px solid #fff;border-radius:50%;line-height:0"></div>
     <div><div class="nm" id="menm"></div><div class="id">小红书号：kbr0772</div></div>
-    <button class="ed" id="edMe">编辑资料</button></div>
+    <button class="ed" id="edMe">编辑资料</button><button class="ed" id="apiBtn" style="margin-left:8px">⚙︎ API</button></div>
    <div class="bio" id="mebio"></div>
    <div class="st"><div><b id="sFol">0</b>关注</div><div><b id="sFan">0</b>粉丝</div><div><b id="sLk">0</b>获赞与收藏</div></div>
   </div>
@@ -197,6 +211,25 @@ input,textarea{font:inherit;border:0;outline:0;background:none;color:inherit;-we
  <div class="body" id="ubody" style="padding-bottom:20px"></div>
 </div>
 
+<div class="sheet" id="edSheet"><div class="pn">
+ <h3>编辑资料</h3>
+ <div style="text-align:center"><div id="edAv" style="display:inline-block;line-height:0"></div><div style="font-size:12px;color:#ff2442;margin-top:6px" id="edAvBtn">点击更换头像</div>
+ <input type="file" id="edFile" accept="image/*" style="display:none"></div>
+ <div class="fl">名称</div><input class="fi" id="edName" maxlength="16">
+ <div class="fl">简介</div><textarea class="fi" id="edBio" maxlength="80"></textarea>
+ <div class="btns"><button id="edCancel">取消</button><button class="red" id="edSave">保存</button></div>
+</div></div>
+<div class="sheet" id="apiSheet"><div class="pn">
+ <h3>API 设置</h3>
+ <div style="font-size:12px;color:#999;line-height:1.6">填 OpenAI 兼容接口（OpenAI、DeepSeek、硅基流动、各种中转都行）。填好后刷新会让 AI 按角色人设写新笔记，评论和回复也由 AI 来写。不填就用内置内容刷新。Key 只存在你这台手机上。</div>
+ <div class="fl">API 地址</div><input class="fi" id="apUrl" placeholder="https://api.deepseek.com/v1" autocapitalize="off" autocorrect="off">
+ <div class="fl">API Key</div><input class="fi" id="apKey" type="password" placeholder="sk-..." autocapitalize="off" autocorrect="off">
+ <div class="fl">模型</div><input class="fi" id="apModel" placeholder="deepseek-chat" autocapitalize="off" autocorrect="off">
+ <div class="fl">每次刷新生成几篇</div><input class="fi" id="apN" type="number" min="1" max="10" placeholder="4">
+ <div id="apMsg" style="font-size:12px;color:#888;margin-top:10px;min-height:16px"></div>
+ <div class="btns"><button id="apTest">测试连接</button><button class="red" id="apSave">保存</button></div>
+ <div class="btns" style="margin-top:10px"><button id="apClose">关闭</button><button id="apClear" style="color:#ff2442">清空刷新出的笔记</button></div>
+</div></div>
 <div id="toast"></div>
 <script>
 var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
@@ -271,7 +304,8 @@ var S=ld('kbr_xhs_state',{lk:{},st:{},fol:{},cm:{},seen:0});  // 赞/收藏/关�
 var msgs=ld('kbr_xhs_msgs',[]);
 ['lk','st','fol','cm'].forEach(function(k){S[k]=S[k]||{}});
 function save(){sv('kbr_xhs_state',S)}
-function allNotes(){return mine.concat(SEED).sort(function(a,b){return b.t-a.t})}
+var gen=ld('kbr_xhs_gen',[]);
+function allNotes(){return mine.concat(gen,SEED).sort(function(a,b){return b.t-a.t})}
 function byId(id){var a=allNotes();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i]}
 function comments(n){var base=(SEEDCM[n.id]||[]).map(function(x,i){return{id:n.id+'c'+i,a:x[0],c:x[1],t:n.t+(i+1)*H/3,re:[]}});return base.concat(S.cm[n.id]||[])}
 function lkCount(n){return (n.lk||0)+(S.lk[n.id]?1:0)}
@@ -324,7 +358,7 @@ function renderDet(){
  var n=curN,html='';
  if(n.imgs&&n.imgs.length){html+='<div style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory">'+n.imgs.map(function(s){return '<img class="dimg" src="'+s+'" style="flex:0 0 100%;scroll-snap-align:start">'}).join('')+'</div>'}
  else{var p=PAL[n.pc||0];html+='<div class="dtc" style="background:'+p[0]+';color:'+p[1]+';white-space:pre-wrap">'+esc(n.cover||n.title)+'</div>'}
- html+='<div class="dtx"><h2>'+esc(n.title)+'</h2><p>'+esc(n.body)+'</p><div style="margin-top:8px">'+(n.tags||[]).map(function(t){return '<span class="tag">#'+esc(t)+'</span>'}).join('')+'</div><div class="dt">'+ago(n.t)+(n.a==='__me'?' · <span id="delN" style="color:#ff2442">删除</span>':'')+'</div></div>';
+ html+='<div class="dtx"><h2>'+esc(n.title)+'</h2><p>'+esc(n.body)+'</p><div style="margin-top:8px">'+(n.tags||[]).map(function(t){return '<span class="tag">#'+esc(t)+'</span>'}).join('')+'</div><div class="dt">'+ago(n.t)+(n.ai?'<span class="aitag">AI</span>':'')+(n.a==='__me'?' · <span id="delN" style="color:#ff2442">删除</span>':'')+'</div></div>';
  var cs=comments(n);
  html+='<div class="cms"><h4>共 '+cs.length+' 条评论</h4>';
  if(!cs.length)html+='<div style="color:#bbb;font-size:13px;padding:10px 0 30px">还没有评论，快来抢沙发～</div>';
@@ -348,7 +382,7 @@ function sendCm(){
  var n=curN,c={id:'u'+Date.now(),a:'__me',c:t,t:Date.now(),re:[]};
  (S.cm[n.id]=S.cm[n.id]||[]).push(c);save();renderDet();toast('评论成功');
  // 作者回复
- if(n.a!=='__me'&&CH[n.a]){later(function(){c.re.push({a:n.a,c:pickReply(n.a,t),t:Date.now()});save();pushMsg({k:'re',a:n.a,id:n.id,txt:'回复了你：'+c.re[c.re.length-1].c});if(curN&&curN.id===n.id&&$('#det').classList.contains('on'))renderDet()},3000+Math.random()*5000)}
+ if(n.a!=='__me'&&CH[n.a]){later(function(){aiLine(n.a,'你发了一篇小红书笔记《'+n.title+'》。有人评论：「'+t+'」。请以你的身份回复这条评论。',pickReply(n.a,t),function(r){c.re.push({a:n.a,c:r,t:Date.now()});save();pushMsg({k:'re',a:n.a,id:n.id,txt:'回复了你：'+r});if(curN&&curN.id===n.id&&$('#det').classList.contains('on'))renderDet()})},3000+Math.random()*5000)}
 }
 function pickReply(a,t){var v=voice(a);if(/[?？]/.test(t))return rnd(['你猜','嗯…是的','下次告诉你','对呀'].concat(v.re));if(/喜欢|爱|可爱|好看|美/.test(t))return rnd(['谢谢你喜欢','嘿嘿被你夸了'].concat(v.re));return rnd(v.re)}
 
@@ -360,7 +394,7 @@ function react(n){
  var k=Math.min(who.length,3+Math.floor(Math.random()*3)),step=0;
  who.slice(0,k).forEach(function(a,i){
   later(function(){n.lk=(n.lk||0)+1+Math.floor(Math.random()*20);if(Math.random()<.5)n.st=(n.st||0)+1;sv('kbr_xhs_notes',mine);pushMsg({k:'lk',a:a,id:n.id,txt:'赞了你的笔记'});
-   if(i<3){later(function(){(S.cm[n.id]=S.cm[n.id]||[]).push({id:'r'+Date.now()+i,a:a,c:rnd(voice(a).say),t:Date.now(),re:[]});save();pushMsg({k:'cm',a:a,id:n.id,txt:'评论了你的笔记'});if(curN&&curN.id===n.id&&$('#det').classList.contains('on'))renderDet()},2500+Math.random()*4000)}
+   if(i<3){later(function(){(S.cm[n.id]=S.cm[n.id]||[]).push({id:'r'+Date.now()+i,a:a,c:'…',t:Date.now(),re:[]});var cc=S.cm[n.id][S.cm[n.id].length-1];aiLine(a,'你刷到了一篇小红书笔记，标题《'+n.title+'》，正文：'+n.body+'\n请以你的身份写一条评论。',rnd(voice(a).say),function(t){cc.c=t;save();pushMsg({k:'cm',a:a,id:n.id,txt:'评论了你的笔记：'+t});if(curN&&curN.id===n.id&&$('#det').classList.contains('on'))renderDet()})},2500+Math.random()*4000)}
   },2500+i*3500+Math.random()*2000);
  });
 }
@@ -400,11 +434,63 @@ function renderMe(){
  wf(list,$('#mfeed'),mtab==='my'?'还没有发过笔记<br>点底部红色 ＋ 发第一篇吧':mtab==='col'?'还没有收藏':'还没有赞过');
 }
 $('#mtabs').onclick=function(e){var b=e.target.closest('b');if(!b)return;mtab=b.dataset.t;$$('#mtabs b').forEach(function(x){x.classList.toggle('on',x===b)});renderMe()};
-$('#edMe').onclick=function(){
- var n=prompt('昵称',me.n);if(n===null)return;n=n.trim()||me.n;var b=prompt('简介',me.bio);if(b===null)b=me.bio;
- me.n=n.slice(0,16);me.bio=b.slice(0,60);sv('kbr_xhs_me',me);renderMe();
- if(confirm('要换头像吗？')){var i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=function(){if(i.files[0])shrink(i.files[0],function(d){var c=document.createElement('canvas'),im=new Image();im.onload=function(){var s=Math.min(im.width,im.height);c.width=c.height=200;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,200,200);me.img=c.toDataURL('image/jpeg',.8);sv('kbr_xhs_me',me);renderMe()};im.src=d})};i.click()}
+var edImg='';
+$('#edMe').onclick=function(){edImg=me.img||'';$('#edName').value=me.n;$('#edBio').value=me.bio;edAvDraw();$('#edSheet').classList.add('on')};
+function edAvDraw(){$('#edAv').innerHTML=avHTML({n:$('#edName').value||me.n,img:edImg,c:me.c},80)}
+$('#edAv').onclick=$('#edAvBtn').onclick=function(){$('#edFile').click()};
+$('#edFile').onchange=function(){var f=this.files[0];this.value='';if(!f)return;shrink(f,function(d){var c=document.createElement('canvas'),im=new Image();im.onload=function(){var s=Math.min(im.width,im.height);c.width=c.height=240;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,240,240);edImg=c.toDataURL('image/jpeg',.82);edAvDraw()};im.src=d})};
+$('#edName').oninput=edAvDraw;
+$('#edCancel').onclick=function(){$('#edSheet').classList.remove('on')};
+$('#edSave').onclick=function(){me.n=($('#edName').value.trim()||me.n).slice(0,16);me.bio=$('#edBio').value.trim().slice(0,80)||'这个人很懒，什么都没写～';me.img=edImg;if(sv('kbr_xhs_me',me)){$('#edSheet').classList.remove('on');renderMe();toast('资料已更新')}};
+$$('.sheet').forEach(function(x){x.addEventListener('click',function(e){if(e.target===x)x.classList.remove('on')})});
+
+/* ---------- API ---------- */
+var API=ld('kbr_xhs_api',{url:'',key:'',model:'',n:4});
+function apiOn(){return !!(API.url&&API.key&&API.model)}
+$('#apiBtn').onclick=function(){$('#apUrl').value=API.url;$('#apKey').value=API.key;$('#apModel').value=API.model;$('#apN').value=API.n||4;$('#apMsg').textContent=apiOn()?'已配置 ✓':'未配置，刷新用内置内容';$('#apiSheet').classList.add('on')};
+function readApi(){return{url:$('#apUrl').value.trim().replace(/\/+$/,'').replace(/\/chat\/completions$/,''),key:$('#apKey').value.trim(),model:$('#apModel').value.trim(),n:Math.max(1,Math.min(10,+$('#apN').value||4))}}
+$('#apSave').onclick=function(){API=readApi();sv('kbr_xhs_api',API);$('#apiSheet').classList.remove('on');toast(apiOn()?'API 已保存':'已保存（没填完整，会用内置内容）')};
+$('#apClose').onclick=function(){$('#apiSheet').classList.remove('on')};
+$('#apClear').onclick=function(){if(!confirm('清空所有刷新出来的笔记？'))return;gen=[];sv('kbr_xhs_gen',gen);toast('已清空');renderHome()};
+$('#apTest').onclick=function(){var A=readApi();$('#apMsg').textContent='测试中…';chat(A,[{role:'user',content:'只回复：连接成功'}],30).then(function(t){$('#apMsg').textContent='✓ '+t.slice(0,40)}).catch(function(e){$('#apMsg').textContent='✗ '+e.message})};
+function chat(A,msgs,max){
+ var ctl=new AbortController();var tm=setTimeout(function(){ctl.abort()},60000);
+ return fetch(A.url+'/chat/completions',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','Authorization':'Bearer '+A.key},body:JSON.stringify({model:A.model,messages:msgs,max_tokens:max||1500,temperature:1})})
+ .then(function(r){clearTimeout(tm);return r.text().then(function(t){if(!r.ok)throw new Error('HTTP '+r.status+' '+t.slice(0,80));var j=JSON.parse(t);return (j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content||'').trim()})})
+ .catch(function(e){clearTimeout(tm);if(e.name==='AbortError')throw new Error('超时');if(e.message==='Failed to fetch'||e.message==='Load failed')throw new Error('连不上（地址不对或接口不允许网页调用）');throw e});
+}
+function persona(a){var u=CH[a]||{};var p=pool.filter(function(c){return c&&c.n===a})[0];return a+'：'+((p&&p.d)||u.bio||'')+(p&&p.t?'（标签：'+p.t.join('、')+'）':'')}
+function aiLine(a,ask,fallback,cb){
+ if(!apiOn()||!CH[a]){cb(fallback);return}
+ chat(API,[{role:'system',content:'你在一个模拟小红书的App里扮演角色。你的人设——'+persona(a)+'\n只输出这一句话本身，口语化，30字以内，不要引号、不要解释。'},{role:'user',content:ask}],120)
+ .then(function(t){t=t.replace(/^["“”「」]+|["“”「」]+$/g,'').split('\n')[0].trim();cb(t||fallback)}).catch(function(){cb(fallback)});
+}
+
+/* ---------- 刷新 ---------- */
+var LOC={
+ t:[['今天的天空好干净','随手拍了一张，什么滤镜都没加。\n希望你今天也有好心情。',['随手拍','治愈'],'治愈'],['期末周生存指南','咖啡、耳机、靠窗的位置。\n再坚持一下，就放假了。',['期末','学习'],'学习'],['冬天必备的一杯热可可','加两颗棉花糖，捧在手里就很幸福。',['冬天','甜品'],'美食'],['今日穿搭｜米色大衣','米色大衣 + 白色高领 + 灰色阔腿裤\n温柔又显高。',['今日穿搭','冬季穿搭'],'穿搭'],['偷偷记下的小事','你说喜欢下雪天，\n我就开始期待冬天了。',['碎碎念','心动瞬间'],'情感'],['周末去了一家旧书店','翻到一本很旧的诗集，扉页写着“给最喜欢的你”。\n不知道是谁写的。',['周末去哪儿','书店'],'日常'],['画了一下午的云','怎么画都不像你窗外的那片。',['画画','日常'],'绘画'],['骑车去看了日落','风很大，但是值得。',['单车','日落'],'旅行'],['晚安碎碎念','今天也辛苦了。\n明天见。',['晚安','碎碎念'],'日常'],['一人食｜奶油蘑菇意面','十五分钟搞定，奶香浓到会舔盘子。',['一人食','做饭'],'美食']],
+ cv:['今日份\n小确幸 ☁️','碎碎念\n·\n不要划走','晚安\n🌙','冬天的\n第一杯热可可','偷偷\n心动了','周末\n去哪儿玩','期末\n加油！']
 };
+var busy=false;
+function refresh(){
+ if(busy)return;busy=true;$('#ptr').style.height='40px';$('#ptr').innerHTML='<span class="spin">↻</span> '+(apiOn()?'AI 正在写新笔记…':'刷新中…');
+ var done=function(list,msg){busy=false;$('#ptr').style.height='0';if(list&&list.length){gen=list.concat(gen).slice(0,80);sv('kbr_xhs_gen',gen);htab='dis';cat='推荐';$$('#htabs b').forEach(function(x){x.classList.toggle('on',x.dataset.t==='dis')});renderHome();$('#hbody').scrollTop=0}toast(msg)};
+ if(!apiOn()){setTimeout(function(){done(localGen(4),'刷新了 4 篇新笔记')},700);return}
+ var who=ROLES.concat(PASS.map(function(p){return p.n}));var n=API.n||4;
+ var sys='你是一个模拟小红书App的内容生成器。根据下面这些用户的人设，写 '+n+' 篇他们会发的小红书笔记，风格要像真的小红书（标题抓人、口语化、可以带emoji、分段）。\n用户列表：\n'+who.map(persona).join('\n')+'\n\n只输出一个JSON数组，不要任何别的文字。每项格式：{"a":"作者名(必须是上面列表里的名字)","title":"标题(20字内)","body":"正文(50-150字，用\\n换行)","tags":["话题1","话题2"],"cover":"封面大字(10字内，可用\\n换行)","cat":"穿搭/美食/情感/治愈/学习/旅行/绘画/日常 之一"}';
+ chat(API,[{role:'system',content:sys},{role:'user',content:'写'+n+'篇，作者尽量不重复，现在是'+new Date().toLocaleString('zh-CN')}],2500).then(function(t){
+  var m=t.match(/\[[\s\S]*\]/);if(!m)throw new Error('AI 返回格式不对');var arr=JSON.parse(m[0]);
+  var out=arr.filter(function(x){return x&&x.title}).map(function(x,i){var a=CH[x.a]?x.a:rnd(ROLES);return mk(a,x.title,x.body||'',x.tags||[],x.cover,x.cat,i,true)});
+  if(!out.length)throw new Error('AI 没写出笔记');done(out,'AI 刷新了 '+out.length+' 篇新笔记 ✨');
+ }).catch(function(e){done(localGen(3),'API 出错：'+e.message+'，先用内置内容')});
+}
+function mk(a,title,body,tags,cover,cat,i,ai){return{id:'g'+Date.now()+'_'+i+Math.floor(Math.random()*1000),a:a,title:String(title).slice(0,30),body:String(body),tags:(Array.isArray(tags)?tags:[]).slice(0,5).map(String),cover:cover?String(cover):'',cat:cat||'日常',pc:Math.floor(Math.random()*PAL.length),ar:rnd(['3/4','4/5','1/1']),lk:Math.floor(Math.random()*3000)+20,st:Math.floor(Math.random()*800),t:Date.now()-i*60e3,ai:!!ai}}
+function localGen(k){var who=Object.keys(CH),out=[],ts=LOC.t.slice().sort(function(){return Math.random()-.5});for(var i=0;i<k;i++){var x=ts[i];out.push(mk(rnd(who),x[0],x[1],x[2],Math.random()<.5?rnd(LOC.cv):'',x[3],i,false))}return out}
+$('#refBtn').onclick=refresh;
+(function(){var b=$('#hbody'),y0=null,dy=0;b.addEventListener('touchstart',function(e){y0=b.scrollTop<=0?e.touches[0].clientY:null;dy=0},{passive:true});
+ b.addEventListener('touchmove',function(e){if(y0===null||busy)return;dy=e.touches[0].clientY-y0;if(dy>0){$('#ptr').style.height=Math.min(60,dy/2)+'px';$('#ptr').textContent=dy>110?'松开刷新':'下拉刷新'}},{passive:true});
+ b.addEventListener('touchend',function(){if(y0===null||busy)return;if(dy>110)refresh();else $('#ptr').style.height='0';y0=null})})();
+
 
 /* ---------- 消息 ---------- */
 function renderMsgs(){
