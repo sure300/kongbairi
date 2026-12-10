@@ -135,23 +135,45 @@ svg{display:block}
 .hb .env .op{margin-top:auto;width:86px;height:86px;border-radius:50%;background:#ebc77f;color:#5b3416;font-size:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px #0003}
 .hb .env .got{margin-top:auto;font-size:34px;color:#fff}
 .hb .x{position:absolute;bottom:-56px;left:50%;transform:translateX(-50%);width:38px;height:38px;border-radius:50%;border:1px solid #fff9;color:#fff;font-size:20px}
-/* 视频通话 */
-#call{position:fixed;inset:0;z-index:70;background:#111;display:none;flex-direction:column;color:#fff}
+/* 通话 */
+#call{position:fixed;inset:0;z-index:70;background:#fafafa;display:none;flex-direction:column;color:#1a1a1a}
 #call.on{display:flex}
-#call .bg{position:absolute;inset:0;background:#333 center/cover;filter:blur(18px) brightness(.55);transform:scale(1.2)}
-#call .ct{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 60px) 24px 0}
-#call .ct .av{width:96px;height:96px;border-radius:20px;font-size:36px}
-#call .nm{font-size:24px;margin-top:16px;letter-spacing:1px}
-#call .st{font-size:14px;color:#ddd;margin-top:6px}
-#call .subs{margin-top:auto;width:100%;max-height:34vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-bottom:12px}
-#call .subs div{background:#0006;border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.5;align-self:flex-start;max-width:86%}
-#call .subs div.me{align-self:flex-end;background:#fff3}
-#call .ft{position:relative;padding:12px 20px max(30px,calc(env(safe-area-inset-bottom) + 16px));display:flex;flex-direction:column;gap:18px;align-items:center}
-#call .ft .ir{display:flex;gap:10px;width:100%}
-#call .ft input{flex:1;min-width:0;background:#fff2;border-radius:20px;padding:10px 16px;color:#fff;font-size:15px}
-#call .ft input::placeholder{color:#fffa}
-#call .ft .sb{background:#fff3;color:#fff;border-radius:20px;padding:0 16px}
-#call .hang{width:66px;height:66px;border-radius:50%;background:#e5483b;display:flex;align-items:center;justify-content:center}
+#call.vid{background:#1b1b1b;color:#fff}
+#call .bg{position:absolute;inset:0;background:center/cover;filter:blur(20px) brightness(.5);transform:scale(1.2);display:none}
+#call.vid .bg{display:block}
+#call .tp{position:relative;display:flex;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 14px) 22px 0}
+#call .tp button{width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+#call .tp svg{stroke:#555}#call.vid .tp svg{stroke:#fff}
+#call .ct{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:18px 24px 0}
+#call .nm{font-size:30px;letter-spacing:2px}
+#call .st{font-size:16px;color:#999;margin-top:14px;letter-spacing:1px}
+#call .tm{font-size:18px;color:#999;margin-top:8px;letter-spacing:2px;font-variant-numeric:tabular-nums}
+#call .cav{margin-top:18px;display:none}#call.vid .cav{display:block}
+#call .cw{display:flex;align-items:center;gap:7px;height:50px;margin:36px 0 18px}
+#call .cw i{width:2px;border-radius:1px;background:#c4c4c4;transition:height .25s}
+#call.vid .cw i{background:#fff8}
+#call.talk .cw i{animation:wv .5s infinite alternate}
+#call .subs{flex:1;min-height:0;width:100%;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:4px 0 10px}
+#call .subs div{font-size:15.5px;line-height:1.55;max-width:86%;color:#555;align-self:flex-start}
+#call .subs div.me{align-self:flex-end;color:#999;text-align:right}
+#call.vid .subs div{color:#fff}#call.vid .subs div.me{color:#fffa}
+#call .tin{position:relative;display:none;gap:10px;padding:0 24px 14px}
+#call .tin.on{display:flex}
+#call .tin input{flex:1;min-width:0;background:#f0f0f0;border-radius:22px;padding:11px 16px;font-size:16px}
+#call.vid .tin input{background:#fff2;color:#fff}
+#call .tin button{background:#333;color:#fff;border-radius:20px;padding:0 16px;font-size:14px}
+#call .bts{position:relative;display:flex;justify-content:center;gap:42px;padding:6px 0 26px}
+#call .bts b{display:flex;flex-direction:column;align-items:center;gap:12px;font-weight:400;font-size:15px;color:#555}
+#call.vid .bts b{color:#fff}
+#call .bts i{width:78px;height:78px;border-radius:50%;border:.5px solid #e2e2e2;background:#fff;display:flex;align-items:center;justify-content:center}
+#call .bts i svg{stroke:#666}
+#call.vid .bts i{background:#fff2;border-color:#fff3}#call.vid .bts i svg{stroke:#fff}
+#call .bts b.on i{background:#333;border-color:#333}#call .bts b.on i svg{stroke:#fff}
+#call .hg{position:relative;align-self:center;margin-bottom:max(30px,calc(env(safe-area-inset-bottom) + 16px));width:160px;height:66px;border-radius:33px;background:#ededed;display:flex;align-items:center;justify-content:center}
+#call.vid .hg{background:#e5483b}
+#call .hg svg{fill:#666}#call.vid .hg svg{fill:#fff}
+#mini{position:fixed;right:14px;top:calc(env(safe-area-inset-top) + 70px);z-index:65;background:#fff;border-radius:14px;box-shadow:0 4px 16px #0002;padding:10px 14px;font-size:13px;color:#07a05a;display:none;align-items:center;gap:6px}
+#mini.on{display:flex}
 /* 朋友圈 */
 .mcov{height:240px;background:linear-gradient(160deg,#dcdcdc,#f3f3f3) center/cover;position:relative;margin-bottom:46px}
 .mcov .me{position:absolute;right:18px;bottom:-30px;display:flex;align-items:flex-end;gap:12px}
@@ -260,10 +282,18 @@ input[type=file]{display:none}
  <div class="body" id="pfbody"></div>
 </div>
 
-<div id="call"><div class="bg" id="callBg"></div><div class="ct"><div id="callAv"></div><div class="nm" id="callNm"></div><div class="st" id="callSt">正在呼叫…</div><div class="subs" id="subs"></div></div>
- <div class="ft"><div class="ir"><input id="callIn" placeholder="打字说话，对方会回答"><button class="sb" id="callSend">说</button></div>
- <button class="hang" id="hang"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 9c-3.2 0-6.1 1-8.2 2.7-.5.4-.6 1.1-.2 1.6l1.6 2c.4.5 1.1.6 1.6.3l2.2-1.3c.4-.2.6-.7.5-1.1l-.4-1.7c1.9-.6 4-.6 5.8 0l-.4 1.7c-.1.4.1.9.5 1.1l2.2 1.3c.5.3 1.2.2 1.6-.3l1.6-2c.4-.5.3-1.2-.2-1.6C18.1 10 15.2 9 12 9z"/></svg></button></div>
+<div id="call"><div class="bg" id="callBg"></div>
+ <div class="tp"><button id="cMin"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M5 9l7 7 7-7"/></svg></button><button id="cSw"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></button></div>
+ <div class="ct"><div class="nm" id="callNm"></div><div class="st" id="callSt">正在呼叫…</div><div class="tm" id="callTm"></div><div class="cav" id="callAv"></div><div class="cw" id="cw"></div><div class="subs" id="subs"></div></div>
+ <div class="tin" id="tin"><input id="callIn" placeholder="你要说的话（可连发几句）" enterkeyhint="send"><button id="callSend">说</button></div>
+ <div class="bts">
+  <b id="bMute"><i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke-width="1.3" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/></svg></i>静音</b>
+  <b id="bSpk"><i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></i>扬声器</b>
+  <b id="bMore"><i><svg width="30" height="30" viewBox="0 0 24 24" fill="#666" stroke="none"><circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/></svg></i>更多</b>
+ </div>
+ <button class="hg" id="hang"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 9c-3.2 0-6.1 1-8.2 2.7-.5.4-.6 1.1-.2 1.6l1.6 2c.4.5 1.1.6 1.6.3l2.2-1.3c.4-.2.6-.7.5-1.1l-.4-1.7c1.9-.6 4-.6 5.8 0l-.4 1.7c-.1.4.1.9.5 1.1l2.2 1.3c.5.3 1.2.2 1.6-.3l1.6-2c.4-.5.3-1.2-.2-1.6C18.1 10 15.2 9 12 9z"/></svg></button>
 </div>
+<div id="mini"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#07a05a" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg><span id="miniT">00:00</span></div>
 
 <div class="mask" id="mask"><div class="sh" id="sh"></div></div>
 <div class="hb" id="hb"><div class="env" id="env"></div></div>
@@ -321,7 +351,7 @@ function saveUn(){sv('kbr_wx_unread',unread);badge()}
 function badge(){var t=0;for(var k in unread)t+=unread[k]||0;var e=$('#ub');e.textContent=t>99?'99+':t;e.style.display=t?'flex':'none'}
 function hm(t){var d=new Date(t);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
 function when(t){var d=new Date(t),n=new Date();if(d.toDateString()===n.toDateString())return hm(t);var y=new Date(n-864e5);if(d.toDateString()===y.toDateString())return '昨天';return (d.getMonth()+1)+'/'+d.getDate()}
-function preview(m){if(!m)return '';var p=m.f==='me'?'':'';switch(m.k){case 'text':return m.txt;case 'voice':return '[语音] '+m.txt;case 'img':return '[图片]';case 'stk':return '[动画表情]';case 'red':return '[红包] '+(m.msg||'恭喜发财，大吉大利');case 'tf':return '[转账] ¥'+m.amt;case 'loc':return '[位置] '+m.place;case 'file':return '[文件] '+m.name;case 'card':return '[个人名片] '+m.who;case 'sch':return '[日程] '+m.title;case 'call':return '[视频通话] '+m.txt;case 'sys':return m.txt;default:return ''}}
+function preview(m){if(!m)return '';var p=m.f==='me'?'':'';switch(m.k){case 'text':return m.txt;case 'voice':return '[语音] '+m.txt;case 'img':return '[图片]';case 'stk':return '[动画表情]';case 'red':return '[红包] '+(m.msg||'恭喜发财，大吉大利');case 'tf':return '[转账] ¥'+m.amt;case 'loc':return '[位置] '+m.place;case 'file':return '[文件] '+m.name;case 'card':return '[个人名片] '+m.who;case 'sch':return '[日程] '+m.title;case 'call':return (m.v?'[视频通话] ':'[语音通话] ')+m.txt;case 'sys':return m.txt;default:return ''}}
 
 /* ---------- 首页 ---------- */
 var WD=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
@@ -373,7 +403,7 @@ function openProf(n){pfN=n;var c=CH[n],m=M(n);
  $('#pfRm').onclick=function(){var v=prompt('备注名',m.rm||'');if(v==null)return;m.rm=v.trim();saveMeta();openProf(n)};
  $('#pfEx').onclick=function(){sheet('<h3>补充设定</h3><div class="f"><textarea id="exT" style="min-height:120px">'+esc(m.ex||'')+'</textarea></div><button class="bt" id="exOk">保存</button>',function(s){s.querySelector('#exOk').onclick=function(){m.ex=$('#exT').value.trim();saveMeta();closeSh();openProf(n)}})};
  $('#pfMsg').onclick=function(){$('#prof').classList.remove('on');openChat(n)};
- $('#pfCall').onclick=function(){$('#prof').classList.remove('on');openChat(n);startCall()};
+ $('#pfCall').onclick=function(){$('#prof').classList.remove('on');openChat(n);callPick()};
  var d=$('#pfDel');if(d)d.onclick=function(){if(!confirm('删除'+n+'？聊天记录也会删掉'))return;custom=custom.filter(function(x){return x.n!==n});sv('kbr_wx_custom',custom);delete CH[n];ORDER=ORDER.filter(function(x){return x!==n});delete chats[n];saveChats();$('#prof').classList.remove('on');renderCon();renderList()};
 }
 $('#pfBack').onclick=function(){$('#prof').classList.remove('on')};
@@ -488,13 +518,13 @@ var IC={
  fav:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/>',
  sch:'<rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'
 };
-var PANEL=[['img','图片'],['cam','拍摄'],['mic','语音'],['vid','视频通话'],['loc','位置'],['red','红包'],['tf','转账'],['file','文件'],['card','名片'],['bub','气泡'],['fav','收藏'],['sch','日程']];
+var PANEL=[['img','图片'],['cam','拍摄'],['mic','语音'],['vid','语音/视频'],['loc','位置'],['red','红包'],['tf','转账'],['file','文件'],['card','名片'],['bub','气泡'],['fav','收藏'],['sch','日程']];
 $('#pgrid').innerHTML=PANEL.map(function(p){return '<b data-p="'+p[0]+'"><i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">'+IC[p[0]]+'</svg></i>'+p[1]+'</b>'}).join('');
 $('#pgrid').onclick=function(e){var b=e.target.closest('b');if(!b||!cur)return;var p=b.dataset.p;
  if(p==='img')return sheet('<h3>图片</h3><button class="bt ghost" id="o1">从相册选</button><button class="bt ghost" id="o2">✨ AI 画一张发出去</button>',function(s){s.querySelector('#o1').onclick=function(){closeSh();$('#fImg').click()};s.querySelector('#o2').onclick=aiPicSheet});
  if(p==='cam')return $('#fCam').click();
  if(p==='mic')return sheet('<h3>语音消息</h3><div class="f"><label>要说的话（发出去是语音，点开能看文字）</label><textarea id="vT" placeholder="今天好想你……"></textarea></div><button class="bt" id="vOk">发送语音</button>',function(s){setTimeout(function(){$('#vT').focus()},100);s.querySelector('#vOk').onclick=function(){var v=$('#vT').value.trim();if(!v)return;closeSh();push(cur,{f:'me',k:'voice',txt:v,dur:Math.max(1,Math.ceil(v.length/4))});schedReply(cur)}});
- if(p==='vid')return startCall();
+ if(p==='vid')return callPick();
  if(p==='loc')return sheet('<h3>发送位置</h3><div class="f"><label>标题</label><input id="lT" value="我的位置"></div><div class="f"><label>地点</label><input id="lP" placeholder="上海市浦东新区"></div><button class="bt" id="lOk">发送</button>',function(s){s.querySelector('#lOk').onclick=function(){var pl=$('#lP').value.trim();if(!pl)return toast('写个地点');closeSh();push(cur,{f:'me',k:'loc',title:$('#lT').value.trim()||'我的位置',place:pl});schedReply(cur)}});
  if(p==='red')return sheet('<h3>发红包</h3><div class="f"><label>金额（元）</label><input id="rA" type="number" inputmode="decimal" placeholder="5.20"></div><div class="f"><label>祝福语</label><input id="rM" placeholder="恭喜发财，大吉大利"></div><div class="amt" id="rS">¥0.00</div><button class="bt red" id="rOk">塞钱进红包</button>',function(s){$('#rA').oninput=function(){$('#rS').textContent='¥'+(+this.value||0).toFixed(2)};s.querySelector('#rOk').onclick=function(){var a=+$('#rA').value;if(!(a>0))return toast('填金额');if(a>me.bal)return toast('零钱不够啦（去「我」里改余额）');me.bal-=a;saveMe();closeSh();var m=push(cur,{f:'me',k:'red',amt:a,msg:$('#rM').value.trim()||'恭喜发财，大吉大利'});themOpen(cur,m);schedReply(cur,3800)}});
  if(p==='tf')return sheet('<h3>转账给 '+esc(dn(cur))+'</h3><div class="f"><label>金额（元）</label><input id="tA" type="number" inputmode="decimal" placeholder="520.00"></div><div class="f"><label>转账说明（可不填）</label><input id="tN"></div><button class="bt" id="tOk">转账</button>',function(s){s.querySelector('#tOk').onclick=function(){var a=+$('#tA').value;if(!(a>0))return toast('填金额');if(a>me.bal)return toast('零钱不够啦（去「我」里改余额）');me.bal-=a;saveMe();closeSh();var m=push(cur,{f:'me',k:'tf',amt:a,note:$('#tN').value.trim()});themRecv(cur,m);schedReply(cur,3800)}});
@@ -625,20 +655,35 @@ $('#cMore').onclick=function(){var n=cur,m=M(n);sheet('<h3>'+esc(dn(n))+'</h3><b
  s.querySelector('#c3').onclick=function(){closeSh();reply(n,'（系统提示：用户在等你说话，主动开个话题）')};
  s.querySelector('#c4').onclick=function(){if(!confirm('清空和'+dn(n)+'的聊天记录？'))return;chats[n]=[];saveChats();closeSh();renderChat()}})};
 
-/* ---------- 视频通话 ---------- */
-var callT=null,callS=0,callN=null;
-function startCall(){if(!cur)return;callN=cur;var c=CH[callN];$('#callBg').style.backgroundImage=c.img?'url('+c.img+')':'none';$('#callBg').style.background=c.img?'':c.c;$('#callAv').innerHTML=avHTML(callN,96,20);$('#callNm').textContent=dn(callN);$('#callSt').textContent='正在呼叫…';$('#subs').innerHTML='';$('#call').classList.add('on');closePans();callS=0;
- setTimeout(function(){if(!$('#call').classList.contains('on'))return;$('#callSt').textContent='00:00';callT=setInterval(function(){callS++;$('#callSt').textContent=('0'+Math.floor(callS/60)).slice(-2)+':'+('0'+callS%60).slice(-2)},1000);callSay('（系统提示：用户给你打来视频电话，你刚接通。说一句开场白。）',true)},2200+Math.random()*1500)}
-var callHist=[];
+/* ---------- 语音 / 视频通话 ---------- */
+// 扬声器 = 我打字说话；更多 = 让对方回复；静音 = 不播放对方声音
+var callT=null,callS=0,callN=null,callV=false,callHist=[],muted=false,cBusy=false;
+(function(){var h='';for(var i=0;i<11;i++)h+='<i style="height:'+[14,22,30,20,40,50,40,20,30,22,14][i]+'px"></i>';$('#cw').innerHTML=h})();
+function callPick(){sheet('<h3>通话</h3><button class="bt ghost" id="k1">语音通话</button><button class="bt ghost" id="k2">视频通话</button>',function(s){s.querySelector('#k1').onclick=function(){closeSh();startCall(false)};s.querySelector('#k2').onclick=function(){closeSh();startCall(true)}})}
+function fmtS(x){return ('0'+Math.floor(x/60)).slice(-2)+':'+('0'+x%60).slice(-2)}
+function startCall(vid){if(!cur)return;if(callN)return reCall();callN=cur;callV=!!vid;callHist=[];var c=CH[callN];var e=$('#call');e.classList.toggle('vid',callV);
+ $('#callBg').style.backgroundImage=c.img?'url('+c.img+')':'none';$('#callBg').style.backgroundColor=c.img?'':c.c;
+ $('#callAv').innerHTML=avHTML(callN,92,20);$('#callNm').textContent=dn(callN);$('#callSt').textContent='正在呼叫…';$('#callTm').textContent='';$('#subs').innerHTML='';$('#tin').classList.remove('on');$('#bSpk').classList.remove('on');
+ e.classList.add('on');closePans();callS=0;
+ setTimeout(function(){if(!callN)return;$('#callSt').textContent=(callV?'视频':'语音')+'通话中…';$('#callTm').textContent='00:00';callT=setInterval(function(){callS++;$('#callTm').textContent=$('#miniT').textContent=fmtS(callS)},1000);callSay(true)},2000+Math.random()*1500)}
+function reCall(){$('#mini').classList.remove('on');$('#call').classList.add('on')}
+$('#cMin').onclick=$('#cSw').onclick=function(){$('#call').classList.remove('on');$('#mini').classList.add('on')};
+$('#mini').onclick=reCall;
 function sub(t,mine){var d=document.createElement('div');if(mine)d.className='me';d.textContent=t;$('#subs').appendChild(d);$('#subs').scrollTop=1e9}
-function callSay(u,first){if(first)callHist=[];else callHist.push({role:'user',content:u});
- var done=function(t){t=t.replace(/^\[[^\]]+\]\s*/,'');sub(t);callHist.push({role:'assistant',content:t});if(KBR.hasTts())KBR.speak(t).catch(function(){})};
- if(KBR.app('wx').ai===false||!KBR.hasChat()){setTimeout(function(){done(first?'喂？怎么突然打视频呀':rnd(FB.def))},900);return}
- var msgs=[{role:'system',content:sysPrompt(callN)+'\n\n现在你们在视频通话，只说口语的一两句话，不要用任何[格式]。'}].concat(callHist);if(first)msgs.push({role:'user',content:u});
- KBR.chat(msgs,300).then(function(t){done(parse(t).join(' '))}).catch(function(){done('喂？你那边信号好像不太好')})}
-function callSend(){var v=$('#callIn').value.trim();if(!v||!callT)return;$('#callIn').value='';sub(v,true);callSay(v)}
+function callSay(first){if(cBusy||!callN)return;cBusy=true;$('#call').classList.add('talk');$('#callSt').textContent=dn(callN)+' 正在说…';
+ var n=callN;var done=function(t){cBusy=false;if(callN!==n)return;t=String(t).replace(/\[[^\]]*\]\s*/g,'').trim()||'嗯…';sub(t);callHist.push({role:'assistant',content:t});$('#callSt').textContent=(callV?'视频':'语音')+'通话中…';
+  if(!muted&&KBR.hasTts())KBR.speak(t).then(function(){$('#call').classList.remove('talk')}).catch(function(){$('#call').classList.remove('talk')});else setTimeout(function(){$('#call').classList.remove('talk')},Math.min(4000,600+t.length*120))};
+ if(KBR.app('wx').ai===false||!KBR.hasChat()){setTimeout(function(){done(first?'喂？怎么突然给我打电话呀':rnd(FB.def))},900);return}
+ var msgs=[{role:'system',content:sysPrompt(n)+'\n\n现在你们在'+(callV?'视频':'语音')+'通话，你只说口语的一到三句话，要完整，不要用任何[格式]、不要动作描写。'}].concat(callHist);
+ if(first)msgs.push({role:'user',content:'（系统提示：用户给你打来电话，你刚接通，说开场白。）'});
+ else if(!callHist.length||callHist[callHist.length-1].role!=='user')msgs.push({role:'user',content:'（系统提示：用户没说话，你接着说点什么。）'});
+ KBR.chat(msgs,400).then(function(t){done(parse(t).join(' '))}).catch(function(){done('喂？你那边信号好像不太好')})}
+$('#bSpk').onclick=function(){var on=!$('#tin').classList.contains('on');$('#tin').classList.toggle('on',on);this.classList.toggle('on',on);if(on)setTimeout(function(){$('#callIn').focus()},60)};
+function callSend(){var v=$('#callIn').value.trim();if(!v||!callT)return;$('#callIn').value='';sub(v,true);var l=callHist[callHist.length-1];if(l&&l.role==='user')l.content+='\n'+v;else callHist.push({role:'user',content:v});$('#callIn').focus()}
 $('#callSend').onclick=callSend;$('#callIn').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();callSend()}});
-$('#hang').onclick=function(){clearInterval(callT);KBR.stop();$('#call').classList.remove('on');var t=callT?'通话时长 '+('0'+Math.floor(callS/60)).slice(-2)+':'+('0'+callS%60).slice(-2):'已取消';callT=null;if(callN)push(callN,{f:'me',k:'call',txt:t})};
+$('#bMore').onclick=function(){if(!callT)return toast('还没接通');if(cBusy)return toast('Ta 正在说');callSay(false)};
+$('#bMute').onclick=function(){muted=!muted;this.classList.toggle('on',muted);if(muted)KBR.stop();toast(muted?'已静音（只看字幕）':'已取消静音')};
+$('#hang').onclick=function(){clearInterval(callT);KBR.stop();$('#call').classList.remove('on');$('#mini').classList.remove('on');var t=callT?'通话时长 '+fmtS(callS):'已取消';var n=callN;callT=null;callN=null;cBusy=false;if(n)push(n,{f:'me',k:'call',txt:t,v:callV})};
 
 /* ---------- 朋友圈 ---------- */
 var SEEDM=[['林栀','今天琴房的窗外下了一整天的雨。\n弹到第三遍的时候，雨停了。','drama1.jpg'],['陆遥','骑车去海边，单程40分钟，后座空着。','drama7.jpg'],['沈棠','学校后街的草莓蛋糕！！！冲！！🍓',''],['温予','图书馆三楼，靠窗第三个位置。','drama5.jpg'],['许眠','……今天的晚霞还行吧。','drama3.jpg']];
